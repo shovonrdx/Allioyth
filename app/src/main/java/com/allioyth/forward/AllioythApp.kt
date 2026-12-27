@@ -1,6 +1,7 @@
 package com.allioyth.forward
 
 import android.app.Application
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -28,6 +29,7 @@ class AllioythApp : Application() {
         super.onCreate()
         instance = this
         config = ConfigStore(this)
+        applyThemeMode(config.darkModeEnabled)
         db = AllioythDb(this)
         pinManager = PinManager(config)
         engine = AllioythEngine(this, config, db)
@@ -56,5 +58,16 @@ class AllioythApp : Application() {
     companion object {
         lateinit var instance: AllioythApp
             private set
+
+        fun applyThemeMode(darkMode: Boolean) {
+            val target = if (darkMode) {
+                AppCompatDelegate.MODE_NIGHT_YES
+            } else {
+                AppCompatDelegate.MODE_NIGHT_NO
+            }
+            if (AppCompatDelegate.getDefaultNightMode() != target) {
+                AppCompatDelegate.setDefaultNightMode(target)
+            }
+        }
     }
 }

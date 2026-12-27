@@ -253,6 +253,11 @@ class ConfigStore(context: Context) {
         get() = prefs.getInt("last_seen_version_code", 0)
         set(v) = prefs.edit().putInt("last_seen_version_code", v).apply()
 
+    // Appearance (true = Obsidian Dark Mode, false = Clean White Mode)
+    var darkModeEnabled: Boolean
+        get() = prefs.getBoolean("dark_mode_enabled", true)
+        set(v) = prefs.edit().putBoolean("dark_mode_enabled", v).apply()
+
     fun isConfigured(): Boolean = botToken.isNotBlank() && chatId.isNotBlank()
 
     fun exportSettingsJson(): String = JSONObject().apply {
@@ -291,6 +296,7 @@ class ConfigStore(context: Context) {
         put("biometric_enabled", biometricEnabled)
         put("auto_update_enabled", autoUpdateEnabled)
         put("update_manifest_url", updateManifestUrl)
+        put("dark_mode_enabled", darkModeEnabled)
     }.toString()
 
     fun importSettingsJson(jsonStr: String) {
@@ -336,6 +342,7 @@ class ConfigStore(context: Context) {
         if (o.has("biometric_enabled")) biometricEnabled = o.optBoolean("biometric_enabled", true)
         if (o.has("auto_update_enabled")) autoUpdateEnabled = o.optBoolean("auto_update_enabled", true)
         if (o.has("update_manifest_url")) updateManifestUrl = o.optString("update_manifest_url", "")
+        if (o.has("dark_mode_enabled")) darkModeEnabled = o.optBoolean("dark_mode_enabled", true)
     }
 
     private fun String?.ifNullOrBlank(default: String): String =

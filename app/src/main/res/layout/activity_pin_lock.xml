@@ -204,7 +204,7 @@
                 style="@style/PinKeyButton"
                 android:layout_margin="8dp"
                 android:text="✓"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/on_accent"
                 android:textSize="22sp"
                 app:backgroundTint="@color/accent_blue"
                 app:strokeColor="@color/accent_soft" />

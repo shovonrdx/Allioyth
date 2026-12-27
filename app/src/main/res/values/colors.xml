@@ -1,28 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Locally Uncensored (locallyuncensored.com) Obsidian + Electric Violet Design System -->
-    <color name="bg_deep">#141414</color>
-    <color name="bg_canvas_alt">#1A1A1A</color>
-    <color name="surface_card">#202020</color>
-    <color name="surface_elevated">#262626</color>
-    <color name="surface_raised">#2D2D2D</color>
-    <color name="stroke_subtle">#2F2F33</color>
-    <color name="stroke_violet">#3E2866</color>
+    <!-- Allioyth Clean White (Light) + Electric Violet Design System -->
+    <color name="bg_deep">#F7F7FA</color>
+    <color name="bg_canvas_alt">#FFFFFF</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_elevated">#F3F4F6</color>
+    <color name="surface_raised">#E5E7EB</color>
+    <color name="stroke_subtle">#E2E4EA</color>
+    <color name="stroke_violet">#D8C7FA</color>
 
-    <color name="accent_blue">#8B5CF6</color>
-    <color name="accent_soft">#A78BFA</color>
-    <color name="accent_iridescent">#BC82F2</color>
-    <color name="accent_violet_deep">#491999</color>
-    <color name="accent_blue_dim">#27184A</color>
+    <color name="accent_blue">#7C3AED</color>
+    <color name="accent_soft">#6D28D9</color>
+    <color name="accent_iridescent">#7C3AED</color>
+    <color name="accent_violet_deep">#5B21B6</color>
+    <color name="accent_blue_dim">#F3EEFF</color>
+    <color name="on_accent">#FFFFFF</color>
 
-    <color name="text_primary">#F4F4F5</color>
-    <color name="text_body">#D4D4D8</color>
-    <color name="text_secondary">#9CA3AF</color>
-    <color name="text_muted">#6B7280</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_body">#374151</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_muted">#9CA3AF</color>
 
-    <color name="status_ok">#34D399</color>
-    <color name="status_signal">#4ADE80</color>
-    <color name="status_warn">#FBBF24</color>
-    <color name="status_err">#F87171</color>
-    <color name="pin_dot_empty">#3A3A40</color>
+    <color name="status_ok">#059669</color>
+    <color name="status_signal">#16A34A</color>
+    <color name="status_warn">#D97706</color>
+    <color name="status_err">#DC2626</color>
+    <color name="pin_dot_empty">#D1D5DB</color>
 </resources>

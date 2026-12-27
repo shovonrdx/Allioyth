@@ -119,6 +119,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 if (res.isSuccess) {
                     loadSettingsIntoFields()
+                    AllioythApp.applyThemeMode(config.darkModeEnabled)
                     refreshDashboard()
                     db.addLog("OK", "Backup", "Encrypted backup restored")
                     Toast.makeText(this@MainActivity, "Settings restored from encrypted backup!", Toast.LENGTH_LONG).show()
@@ -127,6 +128,13 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private var bindingThemeSwitch = false
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("selected_tab_id", binding.bottomNav.selectedItemId)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -140,6 +148,11 @@ class MainActivity : AppCompatActivity() {
         setupLogsActions()
         setupToolsActions()
         loadSettingsIntoFields()
+
+        val savedTab = savedInstanceState?.getInt("selected_tab_id", R.id.nav_home) ?: R.id.nav_home
+        if (savedTab != R.id.nav_home) {
+            binding.bottomNav.selectedItemId = savedTab
+        }
 
         runCatching { AllioythWatchdogWorker.schedule(this) }
         if (config.forwardingEnabled) {
@@ -434,6 +447,14 @@ class MainActivity : AppCompatActivity() {
         binding.switchCharge90Alert.isChecked = config.chargeFullAlertEnabled
         binding.switchOverheatAlert.isChecked = config.overheatAlertEnabled
         binding.etOverheatTemp.setText(config.overheatThresholdC.toString())
+
+        bindingThemeSwitch = true
+        binding.switchDarkMode.isChecked = config.darkModeEnabled
+        binding.tvThemeModeHint.text = if (config.darkModeEnabled) "Obsidian Dark Mode" else "Clean White Mode"
+        bindingThemeSwitch = false
+
+        binding.switchAutoUpdate.isChecked = config.autoUpdateEnabled
+        binding.btnSettingsCheckUpdate.text = "Check for Update (v${com.allioyth.forward.BuildConfig.VERSION_NAME})"
         refreshAppFilterButtonLabel()
     }
 
@@ -507,6 +528,21 @@ class MainActivity : AppCompatActivity() {
             importBackupLauncher.launch(arrayOf("*/*"))
         }
 
+        binding.switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
+            if (bindingThemeSwitch) return@setOnCheckedChangeListener
+            config.darkModeEnabled = isChecked
+            binding.tvThemeModeHint.text = if (isChecked) "Obsidian Dark Mode" else "Clean White Mode"
+            AllioythApp.applyThemeMode(isChecked)
+        }
+
+        binding.switchAutoUpdate.setOnCheckedChangeListener { _, isChecked ->
+            config.autoUpdateEnabled = isChecked
+        }
+
+        binding.btnSettingsCheckUpdate.setOnClickListener {
+            checkForUpdatesUi(manual = true)
+        }
+
         binding.btnSaveSettings.setOnClickListener {
             config.botToken = binding.etBotToken.text?.toString().orEmpty()
             config.chatId = binding.etChatId.text?.toString().orEmpty()
@@ -540,6 +576,8 @@ class MainActivity : AppCompatActivity() {
             config.chargeFullAlertEnabled = binding.switchCharge90Alert.isChecked
             config.overheatAlertEnabled = binding.switchOverheatAlert.isChecked
             config.overheatThresholdC = binding.etOverheatTemp.text?.toString()?.toIntOrNull() ?: 43
+            config.autoUpdateEnabled = binding.switchAutoUpdate.isChecked
+            config.darkModeEnabled = binding.switchDarkMode.isChecked
 
             if (config.forwardingEnabled) {
                 runCatching { AllioythCoreService.start(this) }
@@ -876,6 +914,7 @@ class MainActivity : AppCompatActivity() {
 
         if (manual) {
             binding.btnToolCheckUpdate.isEnabled = false
+            binding.btnSettingsCheckUpdate.isEnabled = false
             Toast.makeText(this, "Checking for updates…", Toast.LENGTH_SHORT).show()
         }
         uiScope.launch {
@@ -886,6 +925,7 @@ class MainActivity : AppCompatActivity() {
                 )
             }
             binding.btnToolCheckUpdate.isEnabled = true
+            binding.btnSettingsCheckUpdate.isEnabled = true
             if (res.ok) config.lastUpdateCheckMs = System.currentTimeMillis()
 
             if (!res.ok || res.manifest == null) {
