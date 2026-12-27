@@ -2,6 +2,6 @@
   "versionCode": 10,
   "versionName": "1.4.4",
   "apkUrl": "https://github.com/shovonrdx/Allioyth/releases/download/v1.4.4/Allioyth-v1.4.4.apk",
-  "sha256": "7ab9fb3cef23e99d40cc3eb6ad709951a48c781d6f97b7ae8244930a87adb39f",
+  "sha256": "9edbc9283c317ae6cd73802f15e9fda580b944441566b2a72710c8f7739e0afb",
   "changelog": "• Added Dark Mode / White Mode toggle in Settings (Obsidian Dark + Clean White DayNight themes with matching status & nav bar icons)\n• Added Check for Update button and Auto-check on launch switch directly in Settings\n• Preserves your active Settings tab when switching themes and persists theme preference in encrypted .allioyth backups"
 }
