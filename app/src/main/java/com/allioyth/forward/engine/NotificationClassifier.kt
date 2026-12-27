@@ -39,15 +39,72 @@ object NotificationClassifier {
 
     private val YT_REGEX = Regex("(youtube|yt music|youtu\\.be|revanced|morphe|newpipe|vanced|netflix|spotify|mxplayer|vlc)", RegexOption.IGNORE_CASE)
     private val NOISE_REGEX = Regex(
-        "(headphone|headset|earphone|wired audio|audio accessory|3\\.5\\s*mm|usb debugging|adb debugging|charge only|charging via usb|fast charging|transfer files|displaying over other apps|running in background|power-intensive app|draining battery|wi-fi calling is available|forwarding all calls|tap for more options|tap to turn off|checking for new messages|checking for new calls|whatsapp web is currently active|backing up messages|backup in progress|finished backup|restoring media|waiting for wifi|downloading\\.\\.\\.|download complete|typing\\.\\.\\.|recording audio|recording voice|sending [0-9]+ (files?|photos?|videos?|media)|sending media|new video|subscribed to|live now)",
+        "(headphone|headset|earphone|wired audio|audio accessory|3\\.5\\s*mm|usb debugging|adb debugging|charge only|charging via usb|fast charging|transfer files|displaying over other apps|running in background|power-intensive app|draining battery|wi-fi calling is available|forwarding all calls|tap for more options|tap to turn off|checking for new messages|checking for new calls|whatsapp web is currently active|backing up messages|backup in progress|finished backup|restoring media|waiting for wifi|downloading\\.\\.\\.|download complete|typing\\.\\.\\.|recording audio|recording voice|sending [0-9]+ (files?|photos?|videos?|media)|sending media|new video|subscribed to|live now|chat heads? active|displaying chat heads?|tap to open chat heads?|you have [0-9]+ chat heads?|bubbles? active)",
         RegexOption.IGNORE_CASE
     )
     private val SUMMARY_BODY_REGEX = Regex(
         "^([0-9]+ (new )?messages?( from [0-9]+ chats?)?|[0-9]+ unread messages?|reacted [^ ]+ to .+)$",
         RegexOption.IGNORE_CASE
     )
-    private val SYSTEM_TITLE_REGEX = Regex("^(android system|system ui|shizuku|macrodroid|google play services|gbox|allioyth)$", RegexOption.IGNORE_CASE)
+    private val SYSTEM_TITLE_REGEX = Regex("^(android system|system ui|shizuku|macrodroid|google play services|gbox|allioyth|chat heads? active)$", RegexOption.IGNORE_CASE)
     private val MSG_COUNT_SUFFIX = Regex("\\s*\\([0-9]+ ([Nn]ew )?[Mm]essages?\\)\\s*$")
+
+    val CHAT_HEAD_PACKAGES = setOf(
+        "com.facebook.orca",
+        "com.facebook.mlite"
+    )
+    private val CHAT_HEAD_GENERIC_TITLE_REGEX = Regex(
+        "^(messenger|facebook messenger|messenger lite|chat heads? active|chat heads?|bubbles? active)$",
+        RegexOption.IGNORE_CASE
+    )
+
+    fun isSummaryBody(body: String): Boolean = SUMMARY_BODY_REGEX.matches(body.trim())
+
+    fun isGenericChatHeadTitle(title: String): Boolean =
+        title.isBlank() || CHAT_HEAD_GENERIC_TITLE_REGEX.matches(CardFormatter.stripBidi(title))
+
+    /**
+     * Parses "Sender: Message" lines from Messenger tickerText or EXTRA_TEXT_LINES.
+     * Returns Pair(sender, message); sender is empty if no "Sender: Message" prefix exists.
+     */
+    fun parseSenderColonMessage(raw: String): Pair<String, String> {
+        val clean = CardFormatter.stripBidi(raw)
+        if (clean.isBlank()) return "" to ""
+        val idx = clean.indexOf(": ")
+        if (idx in 1..48) {
+            val sender = clean.substring(0, idx).trim()
+            val msg = clean.substring(idx + 2).trim()
+            if (sender.isNotBlank() && msg.isNotBlank() && !sender.startsWith("http", true)) {
+                return sender to msg
+            }
+        }
+        return "" to clean
+    }
+
+    /**
+     * Allows ongoing notifications strictly for Android Bubbles or Facebook Messenger Chat Heads
+     * that carry real message content (MessagingStyle, inline Reply, or non-banner text),
+     * while continuing to drop normal ongoing service banners (e.g., "Chat heads active", music, VPN).
+     */
+    fun shouldAllowOngoingNotification(
+        pkg: String,
+        title: String,
+        body: String,
+        isBubble: Boolean,
+        hasMessagingStyle: Boolean,
+        hasReplyAction: Boolean
+    ): Boolean {
+        val cleanTitle = CardFormatter.stripBidi(title)
+        val cleanBody = CardFormatter.stripBidi(body)
+        if (cleanBody.isBlank()) return false
+        val tb = "$cleanTitle | $cleanBody"
+        if (NOISE_REGEX.containsMatchIn(tb) || SUMMARY_BODY_REGEX.matches(cleanBody) || SYSTEM_TITLE_REGEX.matches(cleanTitle)) {
+            return false
+        }
+        if (isBubble) return true
+        val isChatHeadApp = pkg.lowercase() in CHAT_HEAD_PACKAGES
+        return isChatHeadApp && (hasMessagingStyle || hasReplyAction || !isGenericChatHeadTitle(cleanTitle))
+    }
 
     private val OTP_KEYWORD_REGEX = Regex(
         "((^|[^a-z0-9_])(otp|2fa|cvv|bank)([^a-z0-9_]|$)|one[- ]time|verification|verify your|passcode|security code|login code|auth code|pin code|transaction|debited|credited|cash in|cash out|send money|payment|bkash|nagad|rocket|upay|new sign-in|new login|security alert)",

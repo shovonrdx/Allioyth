@@ -4,7 +4,7 @@
 
 **Self-Hosted Native Android Notification Bridge, Media Forwarder & Telegram Remote Control Hub**
 
-[![Version](https://img.shields.io/badge/version-v1.4.2-7c3aed?style=for-the-badge)](https://github.com/shovonrdx/Allioyth/releases/latest)
+[![Version](https://img.shields.io/badge/version-v1.4.3-7c3aed?style=for-the-badge)](https://github.com/shovonrdx/Allioyth/releases/latest)
 [![Android](https://img.shields.io/badge/Android-9.0%20--%2016%20(API%2028%2B)-3ddc84?style=for-the-badge&logo=android&logoColor=white)](app/build.gradle.kts)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9%20%7C%20JVM%2017-7f52ff?style=for-the-badge&logo=kotlin&logoColor=white)](app/build.gradle.kts)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
@@ -152,7 +152,7 @@ Send any command directly to your own private bot chat (or tap `/menu` for butto
 
 ### Step 2: Install Allioyth APK
 
-1. Download **`Allioyth-v1.4.2.apk`** from the [Releases](https://github.com/shovonrdx/Allioyth/releases/latest) page onto your secondary Android phone (Android 9.0–16).
+1. Download **`Allioyth-v1.4.3.apk`** from the [Releases](https://github.com/shovonrdx/Allioyth/releases/latest) page onto your secondary Android phone (Android 9.0–16).
 2. Enable **"Install unknown apps"** for your browser or file manager if prompted, then install.
 3. Open **Allioyth** and create your **4–8 digit Vault PIN** (you can optionally enable Fingerprint/Biometric unlock in Settings).
 

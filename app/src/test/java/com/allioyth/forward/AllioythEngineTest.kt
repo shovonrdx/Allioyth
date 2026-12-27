@@ -404,9 +404,81 @@ class AllioythEngineTest {
         assertEquals("⬇️ Download & Install v1.4.1", updBtn.getString("text"))
         assertEquals("update now", updBtn.getString("callback_data"))
     }
+
+    @Test
+    fun messenger_chatHeadsAndBubbles_forwardWhileBlockingBanners() {
+        // Ongoing Messenger Bubble / Chat Head with real message -> allowed
+        assertTrue(
+            NotificationClassifier.shouldAllowOngoingNotification(
+                pkg = "com.facebook.orca",
+                title = "Rahim",
+                body = "Are you home right now?",
+                isBubble = true,
+                hasMessagingStyle = true,
+                hasReplyAction = true
+            )
+        )
+        assertTrue(
+            NotificationClassifier.shouldAllowOngoingNotification(
+                pkg = "com.facebook.orca",
+                title = "Rahim",
+                body = "Hey check your phone",
+                isBubble = false,
+                hasMessagingStyle = true,
+                hasReplyAction = false
+            )
+        )
+
+        // Messenger "Chat heads active" status banner -> blocked
+        assertFalse(
+            NotificationClassifier.shouldAllowOngoingNotification(
+                pkg = "com.facebook.orca",
+                title = "Chat heads active",
+                body = "Tap to open",
+                isBubble = false,
+                hasMessagingStyle = false,
+                hasReplyAction = false
+            )
+        )
+        val bannerCls = NotificationClassifier.classify(
+            pkg = "com.facebook.orca",
+            appName = "Messenger",
+            title = "Chat heads active",
+            body = "You have 1 chat head active"
+        )
+        assertFalse(bannerCls.allowed)
+        assertEquals("drop_noise", bannerCls.dropReason)
+
+        // Normal Messenger message still forwards as SOCIAL
+        val normalMsgr = NotificationClassifier.classify(
+            pkg = "com.facebook.orca",
+            appName = "Messenger",
+            title = "Rahim",
+            body = "Meeting moved to 4 PM"
+        )
+        assertTrue(normalMsgr.allowed)
+        assertEquals("SOCIAL", normalMsgr.tag)
+
+        // Non-Messenger ongoing (e.g. VPN/music) stays blocked
+        assertFalse(
+            NotificationClassifier.shouldAllowOngoingNotification(
+                pkg = "com.wireguard.android",
+                title = "WireGuard",
+                body = "Tunnel active",
+                isBubble = false,
+                hasMessagingStyle = false,
+                hasReplyAction = false
+            )
+        )
+
+        // Ticker / EXTRA_TEXT_LINES "Sender: Message" parsing
+        val (sender, msg) = NotificationClassifier.parseSenderColonMessage("Rahim: See you at 5")
+        assertEquals("Rahim", sender)
+        assertEquals("See you at 5", msg)
+
+        // URLs are NOT misparsed as "Sender: Message"
+        val (urlSender, urlBody) = NotificationClassifier.parseSenderColonMessage("https://example.com/test")
+        assertEquals("", urlSender)
+        assertEquals("https://example.com/test", urlBody)
+    }
 }
-
-
-
-
-
