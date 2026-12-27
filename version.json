@@ -1,7 +1,7 @@
 {
-  "versionCode": 9,
-  "versionName": "1.4.3",
-  "apkUrl": "https://github.com/shovonrdx/Allioyth/releases/download/v1.4.3/Allioyth-v1.4.3.apk",
-  "sha256": "6ced308edd83b52524b9b9e75b7a31d787b8db9ec694d3eb9e1c697ad64b5571",
-  "changelog": "• Fixed Facebook Messenger Chat Head & Bubble notification forwarding while preserving normal notifications\n• Added EXTRA_TEXT_LINES and tickerText fallbacks for Messenger chat heads/bubbles\n• Filtered empty 'Chat heads active' status banners while keeping real ongoing bubble messages\n• 60-second deduplication prevents double-forwarding when both normal and chat-head alerts fire"
+  "versionCode": 10,
+  "versionName": "1.4.4",
+  "apkUrl": "https://github.com/shovonrdx/Allioyth/releases/download/v1.4.4/Allioyth-v1.4.4.apk",
+  "sha256": "7ab9fb3cef23e99d40cc3eb6ad709951a48c781d6f97b7ae8244930a87adb39f",
+  "changelog": "• Added Dark Mode / White Mode toggle in Settings (Obsidian Dark + Clean White DayNight themes with matching status & nav bar icons)\n• Added Check for Update button and Auto-check on launch switch directly in Settings\n• Preserves your active Settings tab when switching themes and persists theme preference in encrypted .allioyth backups"
 }
