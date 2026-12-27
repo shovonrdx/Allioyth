@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_logs">Logs</string>
+    <string name="nav_tools">Tools</string>
+
+    <!-- Home Tab -->
+    <string name="bridge_active">Bridge Active</string>
+    <string name="bridge_paused">Bridge Paused</string>
+    <string name="bridge_ready">Ready</string>
+    <string name="stat_forwarded_today">Forwarded today</string>
+    <string name="stat_filtered_noise">Filtered noise</string>
+    <string name="stat_offline_queue">Offline queue</string>
+    <string name="stat_caller_cache">Caller ID cache</string>
+    <string name="btn_send_test">Send Test Card</string>
+    <string name="btn_health_check">Health Check</string>
+
+    <!-- Permissions -->
+    <string name="sec_permissions">SYSTEM PERMISSIONS</string>
+    <string name="perm_notif_title">Notification Access</string>
+    <string name="perm_contacts_title">Contacts, Calls &amp; Location</string>
+    <string name="perm_battery_title">Unrestricted Battery</string>
+    <string name="perm_voice_title">WhatsApp Voice Audio Access</string>
+    <string name="perm_voice_desc">For playable voice notes in Telegram</string>
+    <string name="perm_lock_title">Remote Lock (/lock)</string>
+    <string name="perm_lock_desc">Optional Device Admin</string>
+    <string name="perm_required">Required</string>
+    <string name="perm_recommended">Recommended</string>
+    <string name="btn_grant">Grant</string>
+    <string name="btn_allow">Allow</string>
+    <string name="btn_enable">Enable</string>
+
+    <!-- Settings Sections -->
+    <string name="sec_telegram">TELEGRAM BRIDGE</string>
+    <string name="lbl_bot_poller">Command Hub &amp; 2-Way Swipe Reply</string>
+
+    <string name="sec_security">SECURITY &amp; BIOMETRIC PIN</string>
+    <string name="lbl_pin_vault">App PIN Vault</string>
+    <string name="lbl_disabled">Disabled</string>
+    <string name="lbl_enabled">Enabled</string>
+    <string name="lbl_lock_on_bg">Auto-lock when switching apps</string>
+    <string name="lbl_grace_period">Auto-lock grace period</string>
+    <string name="chip_instant">Instant</string>
+    <string name="lbl_biometric">Fingerprint / Biometric Unlock</string>
+    <string name="btn_set_pin">Set PIN</string>
+    <string name="btn_change_pin">Change PIN</string>
+    <string name="btn_disable_pin">Disable PIN</string>
+
+    <string name="sec_filters">APPS, FILTERS &amp; QUIET HOURS</string>
+    <string name="lbl_mute_btn">1-Tap Mute button on regular cards</string>
+    <string name="lbl_quiet_hours">Smart Quiet Hours (OTPs &amp; Calls loud)</string>
+
+    <string name="sec_media_ai">WHATSAPP MEDIA, AI &amp; CALLER ID</string>
+    <string name="lbl_wa_voice">Forward WhatsApp Voice to Listen</string>
+    <string name="lbl_wa_voice_desc">Sends playable audio directly to Telegram bot</string>
+    <string name="lbl_wa_photos">Forward WhatsApp Photos</string>
+    <string name="lbl_wa_docs">Forward WhatsApp PDFs &amp; Docs</string>
+    <string name="lbl_auto_translate">Auto-Translate non-English (Gemini)</string>
+
+    <string name="sec_away_battery">AWAY MODE, SATELLITE &amp; BATTERY</string>
+    <string name="lbl_away_mode">Smart Away Auto-Reply (1:1 chats)</string>
+    <string name="lbl_wa_satellite">WhatsApp Satellite Commands</string>
+    <string name="lbl_wa_satellite_desc">Reply via WA to BATTERY, STATUS, LOCATION, MISSED, RING</string>
+    <string name="lbl_charge_90">Alert when charged to 90% (unplug health)</string>
+    <string name="lbl_overheat">Battery Overheat Protection Alarm</string>
+
+    <string name="sec_backup">ENCRYPTED BACKUP (AES-256)</string>
+    <string name="btn_export_backup">Export Backup</string>
+    <string name="btn_import_backup">Import Backup</string>
+
+    <string name="sec_appearance_updates">APPEARANCE, LANGUAGE &amp; UPDATES</string>
+    <string name="lbl_dark_white_mode">Dark Mode / White Mode</string>
+    <string name="hint_dark_mode">Obsidian Dark Mode</string>
+    <string name="hint_white_mode">Clean White Mode</string>
+    <string name="lbl_language">App Language</string>
+    <string name="lbl_language_hint">Switch between English &amp; বাংলা</string>
+    <string name="lbl_auto_update">Auto-check for updates on launch</string>
+    <string name="btn_check_update">Check for Update</string>
+    <string name="btn_check_update_fmt">Check for Update (v%1$s)</string>
+    <string name="btn_user_manual">User Manual (PDF)</string>
+    <string name="toast_manual_downloading">Downloading User Manual (PDF)…</string>
+    <string name="btn_save_settings">Save Settings</string>
+
+    <!-- Logs Tab -->
+    <string name="btn_flush_queue">Flush Queue</string>
+    <string name="btn_clear_dead">Clear Dead</string>
+    <string name="chip_all">All</string>
+    <string name="chip_sent">Sent</string>
+    <string name="chip_filtered">Filtered</string>
+    <string name="chip_errors">Errors</string>
+    <string name="lbl_no_activity">No activity yet.</string>
+
+    <!-- Tools Tab -->
+    <string name="sec_caller_lookup">CALLER ID LOOKUP</string>
+    <string name="btn_lookup">Lookup Google Contacts &amp; Truecaller</string>
+    <string name="lbl_lookup_hint">Enter a phone number to query synced Google Contacts and Truecaller.</string>
+    <string name="sec_diagnostics">QUICK DIAGNOSTICS</string>
+    <string name="btn_daily_audit">Send Daily Audit Now</string>
+    <string name="btn_health_report">Send Health Report</string>
+    <string name="btn_watchdog">Re-Verify Watchdog &amp; Queue</string>
+    <string name="btn_clean_wa">Scan &amp; Clean Old WA Media (&gt;30d)</string>
+    <string name="btn_ota_update">Check for App Update (OTA)</string>
+    <string name="btn_stop_ring">Stop Alarm Ring</string>
+
+    <!-- PIN Vault -->
+    <string name="pin_vault_locked">Vault Locked</string>
+    <string name="pin_vault_subtitle">Enter your 4–6 digit PIN and tap ✓</string>
+</resources>

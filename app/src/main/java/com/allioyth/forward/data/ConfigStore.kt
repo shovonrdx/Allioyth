@@ -258,6 +258,11 @@ class ConfigStore(context: Context) {
         get() = prefs.getBoolean("dark_mode_enabled", true)
         set(v) = prefs.edit().putBoolean("dark_mode_enabled", v).apply()
 
+    // Language ("en" or "bn")
+    var appLanguage: String
+        get() = prefs.getString("app_language", "en")?.trim().ifNullOrBlank("en")
+        set(v) = prefs.edit().putString("app_language", if (v.equals("bn", true)) "bn" else "en").apply()
+
     fun isConfigured(): Boolean = botToken.isNotBlank() && chatId.isNotBlank()
 
     fun exportSettingsJson(): String = JSONObject().apply {
@@ -297,6 +302,7 @@ class ConfigStore(context: Context) {
         put("auto_update_enabled", autoUpdateEnabled)
         put("update_manifest_url", updateManifestUrl)
         put("dark_mode_enabled", darkModeEnabled)
+        put("app_language", appLanguage)
     }.toString()
 
     fun importSettingsJson(jsonStr: String) {
@@ -343,6 +349,7 @@ class ConfigStore(context: Context) {
         if (o.has("auto_update_enabled")) autoUpdateEnabled = o.optBoolean("auto_update_enabled", true)
         if (o.has("update_manifest_url")) updateManifestUrl = o.optString("update_manifest_url", "")
         if (o.has("dark_mode_enabled")) darkModeEnabled = o.optBoolean("dark_mode_enabled", true)
+        if (o.has("app_language")) appLanguage = o.optString("app_language", "en")
     }
 
     private fun String?.ifNullOrBlank(default: String): String =

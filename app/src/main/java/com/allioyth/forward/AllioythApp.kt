@@ -2,6 +2,7 @@ package com.allioyth.forward
 
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -30,6 +31,7 @@ class AllioythApp : Application() {
         instance = this
         config = ConfigStore(this)
         applyThemeMode(config.darkModeEnabled)
+        applyLanguage(config.appLanguage)
         db = AllioythDb(this)
         pinManager = PinManager(config)
         engine = AllioythEngine(this, config, db)
@@ -67,6 +69,14 @@ class AllioythApp : Application() {
             }
             if (AppCompatDelegate.getDefaultNightMode() != target) {
                 AppCompatDelegate.setDefaultNightMode(target)
+            }
+        }
+
+        fun applyLanguage(lang: String) {
+            val code = if (lang.equals("bn", true)) "bn" else "en"
+            val target = LocaleListCompat.forLanguageTags(code)
+            if (AppCompatDelegate.getApplicationLocales().toLanguageTags() != target.toLanguageTags()) {
+                AppCompatDelegate.setApplicationLocales(target)
             }
         }
     }

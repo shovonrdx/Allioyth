@@ -1,6 +1,7 @@
 package com.allioyth.forward.ui
 
 import android.Manifest
+import android.app.DownloadManager
 import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
@@ -120,6 +121,7 @@ class MainActivity : AppCompatActivity() {
                 if (res.isSuccess) {
                     loadSettingsIntoFields()
                     AllioythApp.applyThemeMode(config.darkModeEnabled)
+                    AllioythApp.applyLanguage(config.appLanguage)
                     refreshDashboard()
                     db.addLog("OK", "Backup", "Encrypted backup restored")
                     Toast.makeText(this@MainActivity, "Settings restored from encrypted backup!", Toast.LENGTH_LONG).show()
@@ -131,6 +133,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private var bindingThemeSwitch = false
+    private var bindingLangChips = false
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
@@ -450,11 +453,22 @@ class MainActivity : AppCompatActivity() {
 
         bindingThemeSwitch = true
         binding.switchDarkMode.isChecked = config.darkModeEnabled
-        binding.tvThemeModeHint.text = if (config.darkModeEnabled) "Obsidian Dark Mode" else "Clean White Mode"
+        binding.tvThemeModeHint.text = getString(
+            if (config.darkModeEnabled) R.string.hint_dark_mode else R.string.hint_white_mode
+        )
         bindingThemeSwitch = false
 
+        bindingLangChips = true
+        binding.chipGroupLanguage.check(
+            if (config.appLanguage.equals("bn", true)) R.id.chipLangBn else R.id.chipLangEn
+        )
+        bindingLangChips = false
+
         binding.switchAutoUpdate.isChecked = config.autoUpdateEnabled
-        binding.btnSettingsCheckUpdate.text = "Check for Update (v${com.allioyth.forward.BuildConfig.VERSION_NAME})"
+        binding.btnSettingsCheckUpdate.text = getString(
+            R.string.btn_check_update_fmt,
+            com.allioyth.forward.BuildConfig.VERSION_NAME
+        )
         refreshAppFilterButtonLabel()
     }
 
@@ -531,8 +545,19 @@ class MainActivity : AppCompatActivity() {
         binding.switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
             if (bindingThemeSwitch) return@setOnCheckedChangeListener
             config.darkModeEnabled = isChecked
-            binding.tvThemeModeHint.text = if (isChecked) "Obsidian Dark Mode" else "Clean White Mode"
+            binding.tvThemeModeHint.text = getString(
+                if (isChecked) R.string.hint_dark_mode else R.string.hint_white_mode
+            )
             AllioythApp.applyThemeMode(isChecked)
+        }
+
+        binding.chipGroupLanguage.setOnCheckedStateChangeListener { _, checkedIds ->
+            if (bindingLangChips) return@setOnCheckedStateChangeListener
+            val lang = if (checkedIds.firstOrNull() == R.id.chipLangBn) "bn" else "en"
+            if (!config.appLanguage.equals(lang, true)) {
+                config.appLanguage = lang
+                AllioythApp.applyLanguage(lang)
+            }
         }
 
         binding.switchAutoUpdate.setOnCheckedChangeListener { _, isChecked ->
@@ -541,6 +566,10 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnSettingsCheckUpdate.setOnClickListener {
             checkForUpdatesUi(manual = true)
+        }
+
+        binding.btnDownloadManual.setOnClickListener {
+            downloadUserManualPdf()
         }
 
         binding.btnSaveSettings.setOnClickListener {
@@ -1043,6 +1072,39 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun downloadUserManualPdf() {
+        val url = USER_MANUAL_PDF_URL
+        val started = runCatching {
+            val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            val req = DownloadManager.Request(Uri.parse(url))
+                .setTitle("Allioyth User Manual (PDF)")
+                .setDescription("Allioyth_Bangla_Manual.pdf")
+                .setMimeType("application/pdf")
+                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                .setDestinationInExternalPublicDir(
+                    Environment.DIRECTORY_DOWNLOADS,
+                    "Allioyth_Bangla_Manual.pdf"
+                )
+            dm.enqueue(req)
+            true
+        }.getOrDefault(false)
+
+        if (started) {
+            Toast.makeText(this, getString(R.string.toast_manual_downloading), Toast.LENGTH_LONG).show()
+        } else {
+            runCatching {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            }.onFailure {
+                Toast.makeText(this, "Unable to open manual download link", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    companion object {
+        const val USER_MANUAL_PDF_URL =
+            "https://raw.githubusercontent.com/shovonrdx/Allioyth/main/docs/Allioyth_Bangla_Manual.pdf"
     }
 }
 

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom Navigation -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="nav_logs">লগ</string>
+    <string name="nav_tools">টুলস</string>
+
+    <!-- Home Tab -->
+    <string name="bridge_active">ব্রিজ চালু আছে</string>
+    <string name="bridge_paused">ব্রিজ বন্ধ আছে</string>
+    <string name="bridge_ready">প্রস্তুত</string>
+    <string name="stat_forwarded_today">আজ ফরওয়ার্ড</string>
+    <string name="stat_filtered_noise">ফিল্টার করা</string>
+    <string name="stat_offline_queue">অফলাইন কিউ</string>
+    <string name="stat_caller_cache">কলার আইডি ক্যাশ</string>
+    <string name="btn_send_test">টেস্ট কার্ড পাঠান</string>
+    <string name="btn_health_check">হেলথ চেক</string>
+
+    <!-- Permissions -->
+    <string name="sec_permissions">সিস্টেম পারমিশন</string>
+    <string name="perm_notif_title">নোটিফিকেশন অ্যাক্সেস</string>
+    <string name="perm_contacts_title">কন্টাক্ট, কল ও লোকেশন</string>
+    <string name="perm_battery_title">ব্যাটারি অপটিমাইজেশন বন্ধ</string>
+    <string name="perm_voice_title">হোয়াটসঅ্যাপ ভয়েস ও মিডিয়া অ্যাক্সেস</string>
+    <string name="perm_voice_desc">টেলিগ্রামে প্লে-যোগ্য ভয়েস নোটের জন্য</string>
+    <string name="perm_lock_title">রিমোট লক (/lock)</string>
+    <string name="perm_lock_desc">ঐচ্ছিক ডিভাইস অ্যাডমিন</string>
+    <string name="perm_required">আবশ্যক</string>
+    <string name="perm_recommended">প্রস্তাবিত</string>
+    <string name="btn_grant">অনুমতি দিন</string>
+    <string name="btn_allow">চালু করুন</string>
+    <string name="btn_enable">সক্রিয় করুন</string>
+
+    <!-- Settings Sections -->
+    <string name="sec_telegram">টেলিগ্রাম ব্রিজ</string>
+    <string name="lbl_bot_poller">কমান্ড হাব ও টু-ওয়ে সোয়াইপ রিপ্লাই</string>
+
+    <string name="sec_security">নিরাপত্তা ও বায়োমেট্রিক পিন</string>
+    <string name="lbl_pin_vault">অ্যাপ পিন ভল্ট</string>
+    <string name="lbl_disabled">বন্ধ</string>
+    <string name="lbl_enabled">চালু</string>
+    <string name="lbl_lock_on_bg">অ্যাপ পরিবর্তন করলে অটো-লক</string>
+    <string name="lbl_grace_period">অটো-লক সময়সীমা</string>
+    <string name="chip_instant">তাৎক্ষণিক</string>
+    <string name="lbl_biometric">ফিঙ্গারপ্রিন্ট / বায়োমেট্রিক আনলক</string>
+    <string name="btn_set_pin">পিন সেট করুন</string>
+    <string name="btn_change_pin">পিন পরিবর্তন</string>
+    <string name="btn_disable_pin">পিন বন্ধ করুন</string>
+
+    <string name="sec_filters">অ্যাপ ফিল্টার ও কোয়ায়েট আওয়ার্স</string>
+    <string name="lbl_mute_btn">সাধারণ কার্ডে ১-ট্যাপ মিউট বাটন</string>
+    <string name="lbl_quiet_hours">স্মার্ট কোয়ায়েট আওয়ার্স (OTP ও কল সচল)</string>
+
+    <string name="sec_media_ai">হোয়াটসঅ্যাপ মিডিয়া, এআই ও কলার আইডি</string>
+    <string name="lbl_wa_voice">হোয়াটসঅ্যাপ ভয়েস নোট ফরওয়ার্ড</string>
+    <string name="lbl_wa_voice_desc">টেলিগ্রাম বটে সরাসরি শোনার অডিও পাঠায়</string>
+    <string name="lbl_wa_photos">হোয়াটসঅ্যাপ ছবি ফরওয়ার্ড</string>
+    <string name="lbl_wa_docs">হোয়াটসঅ্যাপ পিডিএফ ও ডকুমেন্ট ফরওয়ার্ড</string>
+    <string name="lbl_auto_translate">অটো-ট্রান্সলেট (জেমিনি)</string>
+
+    <string name="sec_away_battery">অ্যাওয়ে মোড, স্যাটেলাইট ও ব্যাটারি</string>
+    <string name="lbl_away_mode">স্মার্ট অ্যাওয়ে অটো-রিপ্লাই (১:১ চ্যাট)</string>
+    <string name="lbl_wa_satellite">হোয়াটসঅ্যাপ স্যাটেলাইট কমান্ড</string>
+    <string name="lbl_wa_satellite_desc">WA-তে BATTERY, STATUS, LOCATION, MISSED, RING রিপ্লাই</string>
+    <string name="lbl_charge_90">৯০% চার্জ হলে অ্যালার্ট (ব্যাটারি সুরক্ষা)</string>
+    <string name="lbl_overheat">ব্যাটারি ওভারহিট সতর্কতা অ্যালার্ম</string>
+
+    <string name="sec_backup">এনক্রিপ্টেড ব্যাকআপ (AES-256)</string>
+    <string name="btn_export_backup">ব্যাকআপ এক্সপোর্ট</string>
+    <string name="btn_import_backup">ব্যাকআপ ইম্পোর্ট</string>
+
+    <string name="sec_appearance_updates">থিম, ভাষা ও আপডেট</string>
+    <string name="lbl_dark_white_mode">ডার্ক মোড / হোয়াইট মোড</string>
+    <string name="hint_dark_mode">অবসিডিয়ান ডার্ক মোড</string>
+    <string name="hint_white_mode">ক্লিন হোয়াইট মোড</string>
+    <string name="lbl_language">অ্যাপের ভাষা</string>
+    <string name="lbl_language_hint">English এবং বাংলা পরিবর্তন করুন</string>
+    <string name="lbl_auto_update">অ্যাপ চালু হলে অটো-আপডেট চেক</string>
+    <string name="btn_check_update">আপডেট চেক করুন</string>
+    <string name="btn_check_update_fmt">আপডেট চেক করুন (v%1$s)</string>
+    <string name="btn_user_manual">ইউজার ম্যানুয়াল (PDF)</string>
+    <string name="toast_manual_downloading">ইউজার ম্যানুয়াল (PDF) ডাউনলোড হচ্ছে…</string>
+    <string name="btn_save_settings">সেটিংস সংরক্ষণ করুন</string>
+
+    <!-- Logs Tab -->
+    <string name="btn_flush_queue">কিউ পাঠান</string>
+    <string name="btn_clear_dead">ডেড লগ মুছুন</string>
+    <string name="chip_all">সব</string>
+    <string name="chip_sent">পাঠানো</string>
+    <string name="chip_filtered">ফিল্টার</string>
+    <string name="chip_errors">ত্রুটি</string>
+    <string name="lbl_no_activity">এখনও কোনো কার্যক্রম নেই।</string>
+
+    <!-- Tools Tab -->
+    <string name="sec_caller_lookup">কলার আইডি অনুসন্ধান</string>
+    <string name="btn_lookup">গুগল কন্টাক্ট ও ট্রুকলার খুঁজুন</string>
+    <string name="lbl_lookup_hint">গুগল কন্টাক্ট ও ট্রুসলারে খুঁজতে ফোন নম্বর লিখুন।</string>
+    <string name="sec_diagnostics">দ্রুত ডায়াগনস্টিকস</string>
+    <string name="btn_daily_audit">দৈনিক অডিট এখনই পাঠান</string>
+    <string name="btn_health_report">হেলথ রিপোর্ট পাঠান</string>
+    <string name="btn_watchdog">ওয়াচডগ ও কিউ যাচাই করুন</string>
+    <string name="btn_clean_wa">পুরোনো WA মিডিয়া পরিষ্কার (&gt;৩০ দিন)</string>
+    <string name="btn_ota_update">অ্যাপ আপডেট চেক করুন (OTA)</string>
+    <string name="btn_stop_ring">অ্যালার্ম রিং বন্ধ করুন</string>
+
+    <!-- PIN Vault -->
+    <string name="pin_vault_locked">ভল্ট লক করা আছে</string>
+    <string name="pin_vault_subtitle">আপনার ৪–৬ সংখ্যার পিন লিখে ✓ চাপুন</string>
+</resources>

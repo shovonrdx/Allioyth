@@ -105,7 +105,7 @@
                                 android:id="@+id/tvHeroStatus"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Bridge Active"
+                                android:text="@string/bridge_active"
                                 android:textColor="@color/text_primary"
                                 android:textSize="18sp"
                                 android:textStyle="bold" />
@@ -115,7 +115,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="3dp"
-                                android:text="Ready"
+                                android:text="@string/bridge_ready"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -161,7 +161,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Forwarded today"
+                                android:text="@string/stat_forwarded_today"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -194,7 +194,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Filtered noise"
+                                android:text="@string/stat_filtered_noise"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -235,7 +235,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Offline queue"
+                                android:text="@string/stat_offline_queue"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -268,7 +268,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Caller ID cache"
+                                android:text="@string/stat_caller_cache"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -288,7 +288,7 @@
                         android:layout_height="48dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:text="Send Test Card"
+                        android:text="@string/btn_send_test"
                         android:textColor="@color/on_accent"
                         android:textStyle="bold"
                         app:backgroundTint="@color/accent_blue"
@@ -301,7 +301,7 @@
                         android:layout_height="48dp"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
-                        android:text="Health Check"
+                        android:text="@string/btn_health_check"
                         android:textColor="@color/text_primary"
                         app:cornerRadius="10dp"
                         app:strokeColor="@color/stroke_subtle" />
@@ -314,7 +314,7 @@
                     android:layout_marginTop="24dp"
                     android:layout_marginBottom="10dp"
                     android:letterSpacing="0.12"
-                    android:text="SYSTEM PERMISSIONS"
+                    android:text="@string/sec_permissions"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -348,7 +348,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Notification Access"
+                                    android:text="@string/perm_notif_title"
                                     android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -358,7 +358,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="1dp"
-                                    android:text="Required"
+                                    android:text="@string/perm_required"
                                     android:textColor="@color/status_err"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -369,7 +369,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="36dp"
                                 android:minWidth="74dp"
-                                android:text="Grant"
+                                android:text="@string/btn_grant"
                                 android:textSize="12sp"
                                 app:cornerRadius="8dp" />
                         </LinearLayout>
@@ -393,7 +393,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Contacts, Calls &amp; Location"
+                                    android:text="@string/perm_contacts_title"
                                     android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -403,7 +403,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="1dp"
-                                    android:text="Required"
+                                    android:text="@string/perm_required"
                                     android:textColor="@color/status_warn"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -414,7 +414,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="36dp"
                                 android:minWidth="74dp"
-                                android:text="Grant"
+                                android:text="@string/btn_grant"
                                 android:textSize="12sp"
                                 app:cornerRadius="8dp" />
                         </LinearLayout>
@@ -438,7 +438,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Unrestricted Battery"
+                                    android:text="@string/perm_battery_title"
                                     android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -448,7 +448,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="1dp"
-                                    android:text="Recommended"
+                                    android:text="@string/perm_recommended"
                                     android:textColor="@color/status_warn"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -459,7 +459,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="36dp"
                                 android:minWidth="74dp"
-                                android:text="Allow"
+                                android:text="@string/btn_allow"
                                 android:textSize="12sp"
                                 app:cornerRadius="8dp" />
                         </LinearLayout>
@@ -483,7 +483,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="WhatsApp Voice Audio Access"
+                                    android:text="@string/perm_voice_title"
                                     android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -493,7 +493,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="1dp"
-                                    android:text="For playable voice notes in Telegram"
+                                    android:text="@string/perm_voice_desc"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -504,7 +504,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="36dp"
                                 android:minWidth="74dp"
-                                android:text="Allow"
+                                android:text="@string/btn_allow"
                                 android:textSize="12sp"
                                 app:cornerRadius="8dp" />
                         </LinearLayout>
@@ -528,7 +528,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Remote Lock (/lock)"
+                                    android:text="@string/perm_lock_title"
                                     android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -538,7 +538,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="1dp"
-                                    android:text="Optional Device Admin"
+                                    android:text="@string/perm_lock_desc"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -549,7 +549,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="36dp"
                                 android:minWidth="74dp"
-                                android:text="Enable"
+                                android:text="@string/btn_enable"
                                 android:textSize="12sp"
                                 app:cornerRadius="8dp" />
                         </LinearLayout>
@@ -579,7 +579,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
                     android:letterSpacing="0.12"
-                    android:text="TELEGRAM BRIDGE"
+                    android:text="@string/sec_telegram"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -651,7 +651,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Command Hub &amp; 2-Way Swipe Reply"
+                                android:text="@string/lbl_bot_poller"
                                 android:textColor="@color/text_primary"
                                 android:textSize="13sp" />
 
@@ -670,7 +670,7 @@
                     android:layout_marginTop="22dp"
                     android:layout_marginBottom="10dp"
                     android:letterSpacing="0.12"
-                    android:text="SECURITY &amp; BIOMETRIC PIN"
+                    android:text="@string/sec_security"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -696,7 +696,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="App PIN Vault"
+                                android:text="@string/lbl_pin_vault"
                                 android:textColor="@color/text_primary"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
@@ -708,7 +708,7 @@
                                 android:background="@drawable/bg_pill_badge"
                                 android:paddingHorizontal="10dp"
                                 android:paddingVertical="3dp"
-                                android:text="Disabled"
+                                android:text="@string/lbl_disabled"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -725,7 +725,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Auto-lock when switching apps"
+                                android:text="@string/lbl_lock_on_bg"
                                 android:textColor="@color/text_body"
                                 android:textSize="13sp" />
 
@@ -739,7 +739,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
-                            android:text="Auto-lock grace period"
+                            android:text="@string/lbl_grace_period"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
 
@@ -756,7 +756,7 @@
                                 style="@style/Widget.Material3.Chip.Filter"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Instant" />
+                                android:text="@string/chip_instant" />
 
                             <com.google.android.material.chip.Chip
                                 android:id="@+id/chipLock30"
@@ -792,7 +792,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Fingerprint / Biometric Unlock"
+                                android:text="@string/lbl_biometric"
                                 android:textColor="@color/text_body"
                                 android:textSize="13sp" />
 
@@ -815,7 +815,7 @@
                                 android:layout_height="44dp"
                                 android:layout_marginEnd="6dp"
                                 android:layout_weight="1"
-                                android:text="Set PIN"
+                                android:text="@string/btn_set_pin"
                                 app:cornerRadius="10dp" />
 
                             <com.google.android.material.button.MaterialButton
@@ -825,7 +825,7 @@
                                 android:layout_height="44dp"
                                 android:layout_marginStart="6dp"
                                 android:layout_weight="1"
-                                android:text="Disable PIN"
+                                android:text="@string/btn_disable_pin"
                                 android:textColor="@color/status_err"
                                 app:cornerRadius="10dp"
                                 app:strokeColor="@color/stroke_subtle" />
@@ -840,7 +840,7 @@
                     android:layout_marginTop="22dp"
                     android:layout_marginBottom="10dp"
                     android:letterSpacing="0.12"
-                    android:text="APPS, FILTERS &amp; QUIET HOURS"
+                    android:text="@string/sec_filters"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -875,7 +875,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="1-Tap Mute button on regular cards"
+                                android:text="@string/lbl_mute_btn"
                                 android:textColor="@color/text_primary"
                                 android:textSize="13sp" />
 
@@ -896,7 +896,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Smart Quiet Hours (OTPs &amp; Calls loud)"
+                                android:text="@string/lbl_quiet_hours"
                                 android:textColor="@color/text_primary"
                                 android:textSize="13sp" />
 
@@ -984,7 +984,7 @@
                     android:layout_marginTop="22dp"
                     android:layout_marginBottom="10dp"
                     android:letterSpacing="0.12"
-                    android:text="WHATSAPP MEDIA, AI &amp; CALLER ID"
+                    android:text="@string/sec_media_ai"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -1015,7 +1015,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Forward WhatsApp Voice to Listen"
+                                    android:text="@string/lbl_wa_voice"
                                     android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -1023,7 +1023,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Sends playable audio directly to Telegram bot"
+                                    android:text="@string/lbl_wa_voice_desc"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -1045,7 +1045,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Forward WhatsApp Photos"
+                                android:text="@string/lbl_wa_photos"
                                 android:textColor="@color/text_body"
                                 android:textSize="13sp" />
 
@@ -1066,7 +1066,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Forward WhatsApp PDFs &amp; Docs"
+                                android:text="@string/lbl_wa_docs"
                                 android:textColor="@color/text_body"
                                 android:textSize="13sp" />
 
@@ -1087,7 +1087,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Auto-Translate non-English (Gemini)"
+                                android:text="@string/lbl_auto_translate"
                                 android:textColor="@color/text_body"
                                 android:textSize="13sp" />
 
@@ -1184,7 +1184,7 @@
                     android:layout_marginTop="22dp"
                     android:layout_marginBottom="10dp"
                     android:letterSpacing="0.12"
-                    android:text="AWAY MODE, SATELLITE &amp; BATTERY"
+                    android:text="@string/sec_away_battery"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -1210,7 +1210,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Smart Away Auto-Reply (1:1 chats)"
+                                android:text="@string/lbl_away_mode"
                                 android:textColor="@color/text_primary"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
@@ -1252,7 +1252,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="WhatsApp Satellite Commands"
+                                    android:text="@string/lbl_wa_satellite"
                                     android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -1260,7 +1260,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Reply via WA to BATTERY, STATUS, LOCATION, MISSED, RING"
+                                    android:text="@string/lbl_wa_satellite_desc"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="11sp" />
                             </LinearLayout>
@@ -1297,7 +1297,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Alert when charged to 90% (unplug health)"
+                                android:text="@string/lbl_charge_90"
                                 android:textColor="@color/text_body"
                                 android:textSize="13sp" />
 
@@ -1318,7 +1318,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Battery Overheat Protection Alarm"
+                                android:text="@string/lbl_overheat"
                                 android:textColor="@color/text_body"
                                 android:textSize="13sp" />
 
@@ -1352,7 +1352,7 @@
                     android:layout_marginTop="22dp"
                     android:layout_marginBottom="10dp"
                     android:letterSpacing="0.12"
-                    android:text="ENCRYPTED BACKUP (AES-256)"
+                    android:text="@string/sec_backup"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -1375,7 +1375,7 @@
                             android:layout_height="44dp"
                             android:layout_marginEnd="6dp"
                             android:layout_weight="1"
-                            android:text="Export Backup"
+                            android:text="@string/btn_export_backup"
                             app:cornerRadius="10dp" />
 
                         <com.google.android.material.button.MaterialButton
@@ -1385,21 +1385,21 @@
                             android:layout_height="44dp"
                             android:layout_marginStart="6dp"
                             android:layout_weight="1"
-                            android:text="Import Backup"
+                            android:text="@string/btn_import_backup"
                             android:textColor="@color/text_primary"
                             app:cornerRadius="10dp"
                             app:strokeColor="@color/stroke_subtle" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- 7. Appearance & App Updates -->
+                <!-- 7. Appearance, Language & App Updates -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="22dp"
                     android:layout_marginBottom="10dp"
                     android:letterSpacing="0.12"
-                    android:text="APPEARANCE &amp; APP UPDATES"
+                    android:text="@string/sec_appearance_updates"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -1430,7 +1430,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Dark Mode / White Mode"
+                                    android:text="@string/lbl_dark_white_mode"
                                     android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -1439,7 +1439,7 @@
                                     android:id="@+id/tvThemeModeHint"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Obsidian Dark Mode"
+                                    android:text="@string/hint_dark_mode"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="11sp" />
                             </LinearLayout>
@@ -1453,6 +1453,59 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/lbl_language"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/lbl_language_hint"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/chipGroupLanguage"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:selectionRequired="true"
+                                app:singleSelection="true">
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipLangEn"
+                                    style="@style/Widget.Material3.Chip.Filter"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:checked="true"
+                                    android:text="EN" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipLangBn"
+                                    style="@style/Widget.Material3.Chip.Filter"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="বাংলা" />
+                            </com.google.android.material.chip.ChipGroup>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="12dp"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
@@ -1461,7 +1514,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Auto-check for updates on launch"
+                                android:text="@string/lbl_auto_update"
                                 android:textColor="@color/text_body"
                                 android:textSize="13sp" />
 
@@ -1477,9 +1530,21 @@
                             android:layout_width="match_parent"
                             android:layout_height="46dp"
                             android:layout_marginTop="14dp"
-                            android:text="Check for Update"
+                            android:text="@string/btn_check_update"
                             android:textStyle="bold"
                             app:cornerRadius="10dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDownloadManual"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginTop="10dp"
+                            android:text="@string/btn_user_manual"
+                            android:textColor="@color/text_primary"
+                            android:textStyle="bold"
+                            app:cornerRadius="10dp"
+                            app:strokeColor="@color/stroke_subtle" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -1489,7 +1554,7 @@
                     android:layout_height="52dp"
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="16dp"
-                    android:text="Save Settings"
+                    android:text="@string/btn_save_settings"
                     android:textColor="@color/on_accent"
                     android:textStyle="bold"
                     app:backgroundTint="@color/accent_blue"
@@ -1546,7 +1611,7 @@
                                 android:layout_height="40dp"
                                 android:layout_marginEnd="6dp"
                                 android:layout_weight="1"
-                                android:text="Flush Queue"
+                                android:text="@string/btn_flush_queue"
                                 android:textSize="12sp"
                                 app:cornerRadius="8dp" />
 
@@ -1557,7 +1622,7 @@
                                 android:layout_height="40dp"
                                 android:layout_marginStart="6dp"
                                 android:layout_weight="1"
-                                android:text="Clear Dead"
+                                android:text="@string/btn_clear_dead"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp"
                                 app:cornerRadius="8dp"
@@ -1580,28 +1645,28 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checked="true"
-                        android:text="All" />
+                        android:text="@string/chip_all" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipOk"
                         style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sent" />
+                        android:text="@string/chip_sent" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipBlock"
                         style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Filtered" />
+                        android:text="@string/chip_filtered" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipErr"
                         style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Errors" />
+                        android:text="@string/chip_errors" />
                 </com.google.android.material.chip.ChipGroup>
 
                 <com.google.android.material.card.MaterialCardView
@@ -1617,7 +1682,7 @@
                         android:fontFamily="monospace"
                         android:lineSpacingExtra="5dp"
                         android:padding="16dp"
-                        android:text="No activity yet."
+                        android:text="@string/lbl_no_activity"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
                 </com.google.android.material.card.MaterialCardView>
@@ -1644,7 +1709,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
                     android:letterSpacing="0.12"
-                    android:text="CALLER ID LOOKUP"
+                    android:text="@string/sec_caller_lookup"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -1679,7 +1744,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="46dp"
                             android:layout_marginTop="12dp"
-                            android:text="Lookup Google Contacts &amp; Truecaller"
+                            android:text="@string/btn_lookup"
                             android:textColor="@color/on_accent"
                             android:textStyle="bold"
                             app:backgroundTint="@color/accent_blue"
@@ -1692,7 +1757,7 @@
                             android:layout_marginTop="12dp"
                             android:background="@color/surface_elevated"
                             android:padding="14dp"
-                            android:text="Enter a phone number to query synced Google Contacts and Truecaller."
+                            android:text="@string/lbl_lookup_hint"
                             android:textColor="@color/text_body"
                             android:textSize="13sp" />
                     </LinearLayout>
@@ -1704,7 +1769,7 @@
                     android:layout_marginTop="22dp"
                     android:layout_marginBottom="10dp"
                     android:letterSpacing="0.12"
-                    android:text="QUICK DIAGNOSTICS"
+                    android:text="@string/sec_diagnostics"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -1725,7 +1790,7 @@
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="match_parent"
                             android:layout_height="44dp"
-                            android:text="Send Daily Audit Now"
+                            android:text="@string/btn_daily_audit"
                             app:cornerRadius="10dp" />
 
                         <com.google.android.material.button.MaterialButton
@@ -1734,7 +1799,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="44dp"
                             android:layout_marginTop="10dp"
-                            android:text="Send Health Report"
+                            android:text="@string/btn_health_report"
                             app:cornerRadius="10dp" />
 
                         <com.google.android.material.button.MaterialButton
@@ -1743,7 +1808,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="44dp"
                             android:layout_marginTop="10dp"
-                            android:text="Re-Verify Watchdog &amp; Queue"
+                            android:text="@string/btn_watchdog"
                             app:cornerRadius="10dp" />
 
                         <com.google.android.material.button.MaterialButton
@@ -1752,7 +1817,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="44dp"
                             android:layout_marginTop="10dp"
-                            android:text="Scan &amp; Clean Old WA Media (&gt;30d)"
+                            android:text="@string/btn_clean_wa"
                             app:cornerRadius="10dp" />
 
                         <com.google.android.material.button.MaterialButton
@@ -1761,7 +1826,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="44dp"
                             android:layout_marginTop="10dp"
-                            android:text="Check for App Update (OTA)"
+                            android:text="@string/btn_ota_update"
                             app:cornerRadius="10dp" />
 
                         <com.google.android.material.button.MaterialButton
@@ -1770,7 +1835,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="44dp"
                             android:layout_marginTop="10dp"
-                            android:text="Stop Alarm Ring"
+                            android:text="@string/btn_stop_ring"
                             android:textColor="@color/text_primary"
                             app:cornerRadius="10dp"
                             app:strokeColor="@color/stroke_subtle" />

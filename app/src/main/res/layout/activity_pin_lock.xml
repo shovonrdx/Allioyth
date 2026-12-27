@@ -43,7 +43,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Vault Locked"
+            android:text="@string/pin_vault_locked"
             android:textColor="@color/text_primary"
             android:textSize="24sp"
             android:textStyle="bold" />
@@ -54,7 +54,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:gravity="center"
-            android:text="Enter your 4–6 digit PIN and tap ✓"
+            android:text="@string/pin_vault_subtitle"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
