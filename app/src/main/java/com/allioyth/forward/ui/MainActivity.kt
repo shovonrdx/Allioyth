@@ -176,7 +176,17 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         updateSecureWindowFlag()
         if (pinManager.requiresUnlock()) {
-            startActivity(PinLockActivity.unlockIntent(this))
+            if (config.calculatorDisguiseEnabled) {
+                pinManager.lockNow()
+                startActivity(
+                    Intent(this, CalculatorActivity::class.java).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    }
+                )
+                finish()
+            } else {
+                startActivity(PinLockActivity.unlockIntent(this))
+            }
             return
         }
         refreshDashboard()
@@ -220,7 +230,16 @@ class MainActivity : AppCompatActivity() {
         binding.btnLockNow.setOnClickListener {
             if (pinManager.isPinEnabled()) {
                 pinManager.lockNow()
-                startActivity(PinLockActivity.unlockIntent(this))
+                if (config.calculatorDisguiseEnabled) {
+                    startActivity(
+                        Intent(this, CalculatorActivity::class.java).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                        }
+                    )
+                    finish()
+                } else {
+                    startActivity(PinLockActivity.unlockIntent(this))
+                }
             }
         }
 
@@ -418,6 +437,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.switchLockOnBg.isChecked = config.lockOnBackground
         binding.switchBiometric.isChecked = config.biometricEnabled
+        binding.switchCalcDisguise.isChecked = config.calculatorDisguiseEnabled
         val lockChipId = when (config.autoLockTimeoutSec) {
             0 -> R.id.chipLock0
             120 -> R.id.chipLock120
@@ -497,6 +517,10 @@ class MainActivity : AppCompatActivity() {
 
         binding.switchBiometric.setOnCheckedChangeListener { _, isChecked ->
             config.biometricEnabled = isChecked
+        }
+
+        binding.switchCalcDisguise.setOnCheckedChangeListener { _, isChecked ->
+            config.calculatorDisguiseEnabled = isChecked
         }
 
         binding.chipGroupAutoLock.setOnCheckedStateChangeListener { _, checkedIds ->
@@ -580,6 +604,7 @@ class MainActivity : AppCompatActivity() {
 
             config.lockOnBackground = binding.switchLockOnBg.isChecked
             config.biometricEnabled = binding.switchBiometric.isChecked
+            config.calculatorDisguiseEnabled = binding.switchCalcDisguise.isChecked
 
             config.showMuteButton = binding.switchShowMuteBtn.isChecked
             config.quietHoursEnabled = binding.switchQuietHours.isChecked

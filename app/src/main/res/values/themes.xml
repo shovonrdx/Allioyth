@@ -36,6 +36,64 @@
         <item name="cardElevation">0dp</item>
     </style>
 
+    <style name="Theme.Allioyth.Calculator" parent="Theme.Allioyth">
+        <item name="android:windowBackground">@color/calc_bg</item>
+        <item name="android:statusBarColor">@color/calc_bg</item>
+        <item name="android:navigationBarColor">@color/calc_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="CalcRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="CalcKey" parent="Widget.Material3.Button">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">5dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/calc_text</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="backgroundTint">@color/calc_btn_num</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="rippleColor">#33FFFFFF</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="CalcKey.Function">
+        <item name="android:textSize">21sp</item>
+        <item name="android:textColor">@color/calc_text_fn</item>
+        <item name="backgroundTint">@color/calc_btn_fn</item>
+    </style>
+
+    <style name="CalcKey.Operator">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textColor">@color/calc_accent_soft</item>
+        <item name="backgroundTint">@color/calc_btn_op</item>
+    </style>
+
+    <style name="CalcKey.Equals">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textColor">@color/calc_on_accent</item>
+        <item name="backgroundTint">@color/calc_accent</item>
+        <item name="rippleColor">#55FFFFFF</item>
+    </style>
+
     <style name="PinKeyButton" parent="Widget.Material3.Button.TonalButton">
         <item name="android:layout_width">72dp</item>
         <item name="android:layout_height">72dp</item>
