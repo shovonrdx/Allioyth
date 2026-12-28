@@ -46,7 +46,7 @@ data class DownloadResult(
 object AppUpdateManager {
 
     const val DEFAULT_MANIFEST_URL =
-        "https://raw.githubusercontent.com/shovonrdx/Allioyth/main/version.json"
+        "https://drive.usercontent.google.com/download?id=1pURNYxOrN_ZnZmATUBBv6NxeamgbAfOY&export=download&confirm=t"
 
     private const val UPDATE_CHANNEL_ID = "allioyth_updates"
     private const val UPDATE_NOTIF_ID = 4102

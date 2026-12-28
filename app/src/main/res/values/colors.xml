@@ -26,4 +26,17 @@
     <color name="status_warn">#D97706</color>
     <color name="status_err">#DC2626</color>
     <color name="pin_dot_empty">#D1D5DB</color>
+
+    <!-- Calculator disguise palette (fixed dark, independent of app theme) -->
+    <color name="calc_bg">#101014</color>
+    <color name="calc_btn_num">#1F1F25</color>
+    <color name="calc_btn_fn">#2C2C35</color>
+    <color name="calc_btn_op">#25232F</color>
+    <color name="calc_accent">#8B5CF6</color>
+    <color name="calc_accent_soft">#C4B5FD</color>
+    <color name="calc_text">#F7F7FA</color>
+    <color name="calc_text_fn">#D4D4DC</color>
+    <color name="calc_text_muted">#8E8E9A</color>
+    <color name="calc_on_accent">#FFFFFF</color>
+    <color name="calc_error">#F87171</color>
 </resources>

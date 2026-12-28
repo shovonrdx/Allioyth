@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Allioyth Calculator</string>
+
     <!-- Bottom Navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_settings">Settings</string>
@@ -44,6 +46,8 @@
     <string name="lbl_grace_period">Auto-lock grace period</string>
     <string name="chip_instant">Instant</string>
     <string name="lbl_biometric">Fingerprint / Biometric Unlock</string>
+    <string name="lbl_calc_disguise">Calculator disguise (PIN + = to open)</string>
+    <string name="lbl_calc_disguise_desc">When a PIN is set, the app opens as a working calculator. Type your PIN and press = to reveal Allioyth.</string>
     <string name="btn_set_pin">Set PIN</string>
     <string name="btn_change_pin">Change PIN</string>
     <string name="btn_disable_pin">Disable PIN</string>

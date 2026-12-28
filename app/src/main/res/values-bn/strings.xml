@@ -44,6 +44,8 @@
     <string name="lbl_grace_period">অটো-লক সময়সীমা</string>
     <string name="chip_instant">তাৎক্ষণিক</string>
     <string name="lbl_biometric">ফিঙ্গারপ্রিন্ট / বায়োমেট্রিক আনলক</string>
+    <string name="lbl_calc_disguise">ক্যালকুলেটর ডিসগাইজ (PIN + = দিয়ে খুলুন)</string>
+    <string name="lbl_calc_disguise_desc">PIN সেট থাকলে অ্যাপটি সাধারণ ক্যালকুলেটর হিসেবে খুলবে। PIN লিখে = চাপলে Allioyth খুলবে।</string>
     <string name="btn_set_pin">পিন সেট করুন</string>
     <string name="btn_change_pin">পিন পরিবর্তন</string>
     <string name="btn_disable_pin">পিন বন্ধ করুন</string>

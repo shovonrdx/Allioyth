@@ -191,6 +191,12 @@ class ConfigStore(context: Context) {
         get() = prefs.getBoolean("biometric_enabled", true)
         set(v) = prefs.edit().putBoolean("biometric_enabled", v).apply()
 
+    // Calculator disguise: when a PIN is set, the app opens as a normal calculator;
+    // typing the PIN and pressing "=" reveals the main Allioyth dashboard.
+    var calculatorDisguiseEnabled: Boolean
+        get() = prefs.getBoolean("calc_disguise_enabled", true)
+        set(v) = prefs.edit().putBoolean("calc_disguise_enabled", v).apply()
+
     var pinFailedAttempts: Int
         get() = prefs.getInt("pin_failed", 0)
         set(v) = prefs.edit().putInt("pin_failed", v).apply()
@@ -299,6 +305,7 @@ class ConfigStore(context: Context) {
         put("lock_on_bg", lockOnBackground)
         put("auto_lock_timeout_sec", autoLockTimeoutSec)
         put("biometric_enabled", biometricEnabled)
+        put("calc_disguise_enabled", calculatorDisguiseEnabled)
         put("auto_update_enabled", autoUpdateEnabled)
         put("update_manifest_url", updateManifestUrl)
         put("dark_mode_enabled", darkModeEnabled)
@@ -346,6 +353,7 @@ class ConfigStore(context: Context) {
         if (o.has("lock_on_bg")) lockOnBackground = o.optBoolean("lock_on_bg", true)
         if (o.has("auto_lock_timeout_sec")) autoLockTimeoutSec = o.optInt("auto_lock_timeout_sec", 30)
         if (o.has("biometric_enabled")) biometricEnabled = o.optBoolean("biometric_enabled", true)
+        if (o.has("calc_disguise_enabled")) calculatorDisguiseEnabled = o.optBoolean("calc_disguise_enabled", true)
         if (o.has("auto_update_enabled")) autoUpdateEnabled = o.optBoolean("auto_update_enabled", true)
         if (o.has("update_manifest_url")) updateManifestUrl = o.optString("update_manifest_url", "")
         if (o.has("dark_mode_enabled")) darkModeEnabled = o.optBoolean("dark_mode_enabled", true)
