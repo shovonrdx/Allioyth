@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Allioyth talks to Telegram over HTTPS and, optionally, to the owner's
+  self-hosted private Push Bridge VPS. Cleartext is permitted only so a
+  bridge on a LAN / private tunnel (e.g. Tailscale, WireGuard) can be used.
+  Prefer an HTTPS bridge URL whenever the VPS is reachable over the internet.
+  See push-bridge/README.md (private deployment notes).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

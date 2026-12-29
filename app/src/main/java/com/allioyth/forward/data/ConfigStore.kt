@@ -259,6 +259,25 @@ class ConfigStore(context: Context) {
         get() = prefs.getInt("last_seen_version_code", 0)
         set(v) = prefs.edit().putInt("last_seen_version_code", v).apply()
 
+    // Private Push Bridge: polls the owner's self-hosted VPS relay for mirrored
+    // silent / data-only pushes (see push-bridge/ in the repo root, private only).
+    var pushBridgeEnabled: Boolean
+        get() = prefs.getBoolean("push_bridge_enabled", false)
+        set(v) = prefs.edit().putBoolean("push_bridge_enabled", v).apply()
+
+    var pushBridgeUrl: String
+        get() = prefs.getString("push_bridge_url", "")?.trim().orEmpty()
+        set(v) = prefs.edit().putString("push_bridge_url", v.trim()).apply()
+
+    var pushBridgeToken: String
+        get() = prefs.getString("push_bridge_token", "")?.trim().orEmpty()
+        set(v) = prefs.edit().putString("push_bridge_token", v.trim()).apply()
+
+    // Cursor into the bridge queue; reset to 0 when the bridge URL changes.
+    var lastPushBridgeId: Long
+        get() = prefs.getLong("push_bridge_last_id", 0L)
+        set(v) = prefs.edit().putLong("push_bridge_last_id", v).apply()
+
     // Appearance (true = Obsidian Dark Mode, false = Clean White Mode)
     var darkModeEnabled: Boolean
         get() = prefs.getBoolean("dark_mode_enabled", true)
@@ -270,6 +289,8 @@ class ConfigStore(context: Context) {
         set(v) = prefs.edit().putString("app_language", if (v.equals("bn", true)) "bn" else "en").apply()
 
     fun isConfigured(): Boolean = botToken.isNotBlank() && chatId.isNotBlank()
+
+    fun isPushBridgeConfigured(): Boolean = pushBridgeUrl.isNotBlank() && pushBridgeToken.isNotBlank()
 
     fun exportSettingsJson(): String = JSONObject().apply {
         put("bot_token", botToken)
@@ -308,6 +329,9 @@ class ConfigStore(context: Context) {
         put("calc_disguise_enabled", calculatorDisguiseEnabled)
         put("auto_update_enabled", autoUpdateEnabled)
         put("update_manifest_url", updateManifestUrl)
+        put("push_bridge_enabled", pushBridgeEnabled)
+        put("push_bridge_url", pushBridgeUrl)
+        put("push_bridge_token", pushBridgeToken)
         put("dark_mode_enabled", darkModeEnabled)
         put("app_language", appLanguage)
     }.toString()
@@ -356,6 +380,9 @@ class ConfigStore(context: Context) {
         if (o.has("calc_disguise_enabled")) calculatorDisguiseEnabled = o.optBoolean("calc_disguise_enabled", true)
         if (o.has("auto_update_enabled")) autoUpdateEnabled = o.optBoolean("auto_update_enabled", true)
         if (o.has("update_manifest_url")) updateManifestUrl = o.optString("update_manifest_url", "")
+        if (o.has("push_bridge_enabled")) pushBridgeEnabled = o.optBoolean("push_bridge_enabled", false)
+        if (o.has("push_bridge_url")) pushBridgeUrl = o.optString("push_bridge_url", "")
+        if (o.has("push_bridge_token")) pushBridgeToken = o.optString("push_bridge_token", "")
         if (o.has("dark_mode_enabled")) darkModeEnabled = o.optBoolean("dark_mode_enabled", true)
         if (o.has("app_language")) appLanguage = o.optString("app_language", "en")
     }

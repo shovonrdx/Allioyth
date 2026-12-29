@@ -63,6 +63,7 @@ class AllioythCoreService : Service() {
         registerPowerReceiver()
         registerNetworkFlushCallback()
         startTelegramPoller()
+        startPushBridgePoller()
         startSchedulerLoop()
         AllioythApp.instance.engine.notifyIfJustUpdated()
     }
@@ -167,6 +168,22 @@ class AllioythCoreService : Service() {
                     delay(backoffMs)
                     backoffMs = (backoffMs * 2).coerceAtMost(30_000L)
                 }
+            }
+        }
+    }
+
+    // Polls the owner's private Push Bridge VPS for mirrored silent / data-only
+    // pushes (30s cadence while enabled; the engine advances its own cursor).
+    private fun startPushBridgePoller() {
+        scope.launch {
+            while (isActive) {
+                val cfg = AllioythApp.instance.config
+                if (!cfg.pushBridgeEnabled || !cfg.isPushBridgeConfigured() || !cfg.isConfigured()) {
+                    delay(5000L)
+                    continue
+                }
+                runCatching { AllioythApp.instance.engine.pollPushBridgeOnce() }
+                delay(30_000L)
             }
         }
     }

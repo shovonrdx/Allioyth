@@ -1,0 +1,53 @@
+// REFERENCE SNIPPET - not compiled into Allioyth.
+// Drop into YOUR source app (the app that receives the silent FCM push),
+// inside its FirebaseMessagingService.onMessageReceived(), to mirror every
+// data-only payload to your private Push Bridge before handling it locally.
+// Allioyth then polls the bridge and forwards the push to your Telegram.
+
+package com.example.myapp.push
+
+import android.util.Log
+import com.google.firebase.messaging.FirebaseMessagingService
+import com.google.firebase.messaging.RemoteMessage
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
+
+class MyFirebaseMessagingService : FirebaseMessagingService() {
+
+    override fun onMessageReceived(message: RemoteMessage) {
+        // 1) Mirror to the private bridge (best-effort, never block the app).
+        runCatching { mirrorToBridge(message) }
+            .onFailure { Log.w("PushBridge", "mirror failed: ${it.message}") }
+
+        // 2) ...your existing silent-push handling here...
+    }
+
+    private fun mirrorToBridge(message: RemoteMessage) {
+        val data = message.data
+        if (data.isEmpty()) return
+
+        val payload = JSONObject().apply {
+            put("app", "MyApi")                                       // label shown on the Telegram card
+            put("title", data["title"] ?: message.notification?.title ?: "Push")
+            put("body", data["body"] ?: data["alert"] ?: "")
+            put("priority", data["priority"] ?: "normal")             // "high" alerts loudly, bypasses Quiet Hours
+            put("url", data["url"] ?: "")
+            put("source", packageName)
+            put("data", JSONObject(data as Map<*, *>))
+        }
+
+        val conn = (URL("https://push-bridge.your-vps.example.com/push").openConnection()
+            as HttpURLConnection).apply {
+            requestMethod = "POST"
+            connectTimeout = 5000
+            readTimeout = 5000
+            setRequestProperty("Authorization", "Bearer YOUR_BRIDGE_TOKEN")
+            setRequestProperty("Content-Type", "application/json")
+            doOutput = true
+        }
+        conn.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
+        conn.inputStream.use { /* drain */ }
+        conn.disconnect()
+    }
+}

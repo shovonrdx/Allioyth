@@ -81,6 +81,9 @@ class AllioythEngine(
     @Volatile
     private var alarmRingtone: Ringtone? = null
 
+    @Volatile
+    private var lastBridgeErrorLogMs: Long = 0L
+
     private val voipPkgs = setOf(
         "com.whatsapp", "com.whatsapp.w4b", "com.facebook.orca", "com.facebook.mlite",
         "com.imo.android.imoim", "com.viber.voip", "com.discord", "org.thoughtcrime.securesms"
@@ -1857,6 +1860,45 @@ class AllioythEngine(
             else -> "📲 Verified APK ready in phone notification bar — tap it to install <b>v${CardFormatter.esc(m.versionName)}</b> (keeps all settings &amp; PIN)."
         }
         deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, "✅ <b>Downloaded &amp; SHA-256 Verified ($sizeMb)</b>\n<blockquote>$detail</blockquote>"))
+    }
+
+    // --- Private Push Bridge: silent / data-only pushes mirrored to the owner's VPS ---
+    // Blocking call (HTTP on the caller thread); invoke from a background dispatcher.
+    // Returns how many pushes were forwarded. The cursor only advances past a push
+    // after it has been delivered to Telegram or safely queued offline.
+    fun pollPushBridgeOnce(): Int {
+        if (!config.pushBridgeEnabled || !config.isPushBridgeConfigured() || !config.isConfigured()) return 0
+        val since = config.lastPushBridgeId
+        val res = api.getBridgePoll(config.pushBridgeUrl, config.pushBridgeToken, since)
+        if (res.code != 200) {
+            val now = System.currentTimeMillis()
+            if (now - lastBridgeErrorLogMs > 600_000L) {
+                lastBridgeErrorLogMs = now
+                db.addLog("WARN", "PushBridge", "Poll failed HTTP ${res.code}: ${res.body.take(120)}")
+            }
+            return 0
+        }
+        val pushes = PushBridgeParser.parsePollResponse(res.body)
+        var delivered = 0
+        for (push in pushes) {
+            if (push.id <= since) continue
+            val dedupKey = "pb:${push.id}:${md5(push.title + "|" + push.body + "|" + push.app)}"
+            if (db.isDuplicateAndMark(dedupKey, 300L)) {
+                config.lastPushBridgeId = push.id
+                continue
+            }
+            val html = PushBridgeParser.cardHtml(push, getTelemetry())
+            // Mirrored data-only pushes stay silent in Telegram unless marked high
+            // priority (high also bypasses Quiet Hours, like OTPs and calls).
+            val silent = push.priority != "high" || isQuiet()
+            deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, html, silent = silent))
+            config.lastPushBridgeId = push.id
+            delivered++
+        }
+        if (delivered > 0) {
+            db.addLog("OK", "PushBridge", "Forwarded $delivered push(es) from private bridge")
+        }
+        return delivered
     }
 
     fun sendTestCard(onResult: (Boolean, String) -> Unit) {

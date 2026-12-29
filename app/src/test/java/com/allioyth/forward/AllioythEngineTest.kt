@@ -1,6 +1,8 @@
 package com.allioyth.forward
 
+import com.allioyth.forward.engine.BridgePush
 import com.allioyth.forward.engine.CardFormatter
+import com.allioyth.forward.engine.PushBridgeParser
 import com.allioyth.forward.engine.CallerSource
 import com.allioyth.forward.engine.DeviceTelemetry
 import com.allioyth.forward.engine.NotificationClassifier
@@ -480,5 +482,52 @@ class AllioythEngineTest {
         val (urlSender, urlBody) = NotificationClassifier.parseSenderColonMessage("https://example.com/test")
         assertEquals("", urlSender)
         assertEquals("https://example.com/test", urlBody)
+    }
+
+    @Test
+    fun pushBridgeParser_extractsPushesSortedWithData() {
+        val raw = """
+            {"ok":true,"pushes":[
+              {"id":8,"title":"Sync done","body":"3 items","app":"MyApi","priority":"HIGH","data":{"count":"3"}},
+              {"id":7,"title":"Old","body":"earlier","app":"MyApi"}
+            ],"next":8}
+        """.trimIndent()
+        val pushes = PushBridgeParser.parsePollResponse(raw)
+        assertEquals(2, pushes.size)
+        assertEquals(7L, pushes[0].id)
+        assertEquals("normal", pushes[0].priority)
+        assertEquals(8L, pushes[1].id)
+        assertEquals("high", pushes[1].priority)
+        assertEquals("3", pushes[1].data["count"])
+    }
+
+    @Test
+    fun pushBridgeParser_toleratesGarbageAndNormalizesUrl() {
+        assertTrue(PushBridgeParser.parsePollResponse("").isEmpty())
+        assertTrue(PushBridgeParser.parsePollResponse("not json").isEmpty())
+        assertTrue(PushBridgeParser.parsePollResponse("""{"ok":true}""").isEmpty())
+        assertEquals("https://vps.example.com", PushBridgeParser.normalizeBaseUrl("https://vps.example.com/"))
+        assertEquals("https://vps.example.com", PushBridgeParser.normalizeBaseUrl("https://vps.example.com/poll"))
+    }
+
+    @Test
+    fun pushBridgeCard_containsTitleBodyDataAndFooter() {
+        val push = BridgePush(
+            id = 9L,
+            title = "Server alert",
+            body = "Disk at 91% https://example.com/disk?utm_source=x",
+            app = "MyApi",
+            priority = "high",
+            url = "https://example.com/disk",
+            data = mapOf("host" to "vps-1")
+        )
+        val card = PushBridgeParser.cardHtml(push, DeviceTelemetry("Honor 8A", 82, false))
+        assertTrue(card.contains("<b>MyApi</b>"))
+        assertTrue(card.contains("<code>HIGH</code>"))
+        assertTrue(card.contains("Server alert"))
+        assertTrue(card.contains("Disk at 91%"))
+        assertFalse(card.contains("utm_source"))
+        assertTrue(card.contains("<code>host</code>: vps-1"))
+        assertTrue(card.contains("Honor 8A"))
     }
 }

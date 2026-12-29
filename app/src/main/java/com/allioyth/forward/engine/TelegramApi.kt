@@ -126,6 +126,30 @@ class TelegramApi {
         }
     }
 
+    /**
+     * Polls the owner's private Push Bridge VPS for mirrored silent /
+     * data-only pushes. Authenticated with a Bearer token; the bridge is
+     * self-hosted, so no third-party relay ever sees the payloads.
+     */
+    fun getBridgePoll(baseUrl: String, token: String, since: Long, limit: Int = 20): HttpResult {
+        val base = PushBridgeParser.normalizeBaseUrl(baseUrl)
+        if (base.isBlank() || token.isBlank()) return HttpResult(0, "Missing bridge URL/token")
+        val url = "$base/poll?since=$since&limit=$limit"
+        val req = Request.Builder()
+            .url(url)
+            .addHeader("Authorization", "Bearer $token")
+            .addHeader("Accept", "application/json")
+            .get()
+            .build()
+        return try {
+            client.newCall(req).execute().use { resp ->
+                HttpResult(resp.code, resp.body?.string().orEmpty())
+            }
+        } catch (e: Exception) {
+            HttpResult(0, e.message.orEmpty())
+        }
+    }
+
     fun queryTruecaller(digits: String, token: String, country: String = "BD"): TcLookupResult {
         val q = URLEncoder.encode(digits, "UTF-8")
         val c = URLEncoder.encode(country.ifBlank { "BD" }, "UTF-8")

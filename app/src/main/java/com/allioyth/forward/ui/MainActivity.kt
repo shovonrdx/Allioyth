@@ -434,6 +434,9 @@ class MainActivity : AppCompatActivity() {
         binding.etChatId.setText(config.chatId)
         binding.etDeviceName.setText(config.deviceName)
         binding.switchBotPoller.isChecked = config.botPollerEnabled
+        binding.switchPushBridge.isChecked = config.pushBridgeEnabled
+        binding.etPushBridgeUrl.setText(config.pushBridgeUrl)
+        binding.etPushBridgeToken.setText(config.pushBridgeToken)
 
         binding.switchLockOnBg.isChecked = config.lockOnBackground
         binding.switchBiometric.isChecked = config.biometricEnabled
@@ -523,6 +526,10 @@ class MainActivity : AppCompatActivity() {
             config.calculatorDisguiseEnabled = isChecked
         }
 
+        binding.switchPushBridge.setOnCheckedChangeListener { _, isChecked ->
+            config.pushBridgeEnabled = isChecked
+        }
+
         binding.chipGroupAutoLock.setOnCheckedStateChangeListener { _, checkedIds ->
             config.autoLockTimeoutSec = when (checkedIds.firstOrNull()) {
                 R.id.chipLock0 -> 0
@@ -601,6 +608,12 @@ class MainActivity : AppCompatActivity() {
             config.chatId = binding.etChatId.text?.toString().orEmpty()
             config.deviceName = binding.etDeviceName.text?.toString().orEmpty()
             config.botPollerEnabled = binding.switchBotPoller.isChecked
+
+            val newBridgeUrl = binding.etPushBridgeUrl.text?.toString().orEmpty()
+            if (newBridgeUrl != config.pushBridgeUrl) config.lastPushBridgeId = 0L
+            config.pushBridgeEnabled = binding.switchPushBridge.isChecked
+            config.pushBridgeUrl = newBridgeUrl
+            config.pushBridgeToken = binding.etPushBridgeToken.text?.toString().orEmpty()
 
             config.lockOnBackground = binding.switchLockOnBg.isChecked
             config.biometricEnabled = binding.switchBiometric.isChecked

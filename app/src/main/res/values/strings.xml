@@ -37,6 +37,10 @@
     <!-- Settings Sections -->
     <string name="sec_telegram">TELEGRAM BRIDGE</string>
     <string name="lbl_bot_poller">Command Hub &amp; 2-Way Swipe Reply</string>
+    <string name="lbl_push_bridge">Private Push Bridge (silent / data-only pushes)</string>
+    <string name="lbl_push_bridge_desc">Polls your private VPS bridge for mirrored silent pushes and forwards them to Telegram.</string>
+    <string name="hint_push_bridge_url">Push Bridge URL (e.g. https://your-vps.example.com)</string>
+    <string name="hint_push_bridge_token">Push Bridge Token</string>
 
     <string name="sec_security">SECURITY &amp; BIOMETRIC PIN</string>
     <string name="lbl_pin_vault">App PIN Vault</string>
