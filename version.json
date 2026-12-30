@@ -1,7 +1,7 @@
 {
   "versionCode": 14,
   "versionName": "2.0.1",
-  "apkUrl": "https://REPLACE-WITH-YOUR-HOST/Allioyth-v2.0.1.apk",
-  "sha256": "ba478497c538010b5693f8908a46b39a4960e0bdcf8bbc014b1f858ff9f9cca3",
+  "apkUrl": "https://github.com/shovonrdx/Allioyth/releases/download/v2.0.1/Allioyth-v2.0.1.apk",
+  "sha256": "d7fa5678f9f0ea9291df222501399f05e19070f2fa08c83680bc06c6ae718150",
   "changelog": "• Fixed /location (📍 Location button) always replying \"No cached GPS fix available right now\"\n• Now requests a fresh GPS/network fix (9s each) and falls back to the last cached fix with its age\n• Added ACCESS_BACKGROUND_LOCATION prompt — set Location to \"Allow all the time\" on Android 10+\n• Clearer error messages when Location is off or permission is missing\n• Includes 3-step onboarding, BuildConfig version fields, and explicit try/catch logging"
 }
