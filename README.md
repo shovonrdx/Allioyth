@@ -4,14 +4,14 @@
 
 **Self-Hosted Native Android Notification Bridge, Media Forwarder & Telegram Remote Control Hub**
 
-[![Version](https://img.shields.io/badge/version-v1.4.5-7c3aed?style=for-the-badge)](https://github.com/shovonrdx/Allioyth/releases/latest)
+[![Version](https://img.shields.io/badge/version-v2.0.1-7c3aed?style=for-the-badge)](https://github.com/shovonrdx/Allioyth/releases/latest)
 [![Android](https://img.shields.io/badge/Android-9.0%20--%2016%20(API%2028%2B)-3ddc84?style=for-the-badge&logo=android&logoColor=white)](app/build.gradle.kts)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9%20%7C%20JVM%2017-7f52ff?style=for-the-badge&logo=kotlin&logoColor=white)](app/build.gradle.kts)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 [![Zero Root](https://img.shields.io/badge/Root%20%2F%20Shizuku-Not%20Required-10b981?style=for-the-badge)](#why-zero-root--banking-app-safe)
 [![Educational Use](https://img.shields.io/badge/Purpose-Educational%20%26%20Personal%20Only-f59e0b?style=for-the-badge)](#%EF%B8%8F-disclaimer--educational-purpose-only)
 
-[Download Latest APK](https://github.com/shovonrdx/Allioyth/releases/latest) · [Bangla PDF Manual](https://raw.githubusercontent.com/shovonrdx/Allioyth/main/docs/Allioyth_Bangla_Manual.pdf) · [UI Showcase](#-ui-showcase) · [Architecture](#%EF%B8%8F-system-architecture) · [Setup Guide](#-step-by-step-setup-guide) · [Bot Commands](#-telegram-bot-command-reference) · [Build From Source](#%EF%B8%8F-building-from-source)
+[Website](https://shovonrdx.github.io/Allioyth/) · [Download Latest APK](https://github.com/shovonrdx/Allioyth/releases/latest) · [Bangla PDF Manual](https://raw.githubusercontent.com/shovonrdx/Allioyth/main/docs/Allioyth_Bangla_Manual.pdf) · [UI Showcase](#-ui-showcase) · [Architecture](#%EF%B8%8F-system-architecture) · [Setup Guide](#-step-by-step-setup-guide) · [Bot Commands](#-telegram-bot-command-reference) · [Build From Source](#%EF%B8%8F-building-from-source)
 
 </div>
 

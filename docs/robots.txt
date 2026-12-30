@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shovonrdx.github.io/Allioyth/sitemap.xml
