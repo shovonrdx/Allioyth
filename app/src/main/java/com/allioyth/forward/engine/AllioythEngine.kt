@@ -10,15 +10,20 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.location.Location
+import android.location.LocationListener
 import android.location.LocationManager
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
+import android.annotation.SuppressLint
 import android.os.BatteryManager
 import android.os.Build
+import android.os.CancellationSignal
 import android.os.Environment
+import android.os.Handler
+import android.os.HandlerThread
 import android.os.PowerManager
 import android.provider.CallLog
 import android.provider.Settings
@@ -31,6 +36,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -40,6 +47,8 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.coroutines.resume
 
 data class NotificationMediaHint(
     val mimeType: String = "",
@@ -1587,7 +1596,8 @@ class AllioythEngine(
             deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, "❓ Contact <code>${CardFormatter.esc(toRaw)}</code> not found in Google Contacts. Try using the phone number directly."))
             return
         }
-        val sentOk = runCatching {
+        var sentOk = false
+        try {
             val smsManager = if (Build.VERSION.SDK_INT >= 31) {
                 context.getSystemService(android.telephony.SmsManager::class.java)
             } else {
@@ -1600,8 +1610,12 @@ class AllioythEngine(
             } else {
                 smsManager.sendTextMessage(targetNum, null, body, null, null)
             }
-            true
-        }.getOrDefault(false)
+            sentOk = true
+        } catch (e: SecurityException) {
+            db.addLog("WARN", "SMS", "sendText security denied: ${e.message}")
+        } catch (e: Exception) {
+            db.addLog("WARN", "SMS", "sendText failed: ${e.message}")
+        }
 
         if (sentOk) {
             db.addLog("OK", "SMS", "Sent to $targetLabel")
@@ -1708,33 +1722,130 @@ class AllioythEngine(
         }
     }
 
-    private fun sendLocationCard() {
-        val fine = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-        val coarse = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-        if (!fine && !coarse) {
-            deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, "⚠️ Location permission not granted in Allioyth Dashboard."))
-            return
-        }
-        val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
-        val providers = lm.getProviders(true)
+    /** Best cached last-known location across all enabled providers, if any. */
+    @SuppressLint("MissingPermission")
+    private fun bestCachedLocation(lm: LocationManager): Location? {
         var best: Location? = null
-        for (p in providers) {
-            @Suppress("MissingPermission")
+        for (p in runCatching { lm.getProviders(true) }.getOrNull().orEmpty()) {
             val l = runCatching { lm.getLastKnownLocation(p) }.getOrNull() ?: continue
             if (best == null || l.time > best.time) best = l
         }
-        if (best == null) {
-            deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, "📍 No cached GPS fix available right now."))
-        } else {
-            val mapUrl = "https://maps.google.com/?q=${best.latitude},${best.longitude}"
-            val msg = "📍 <b>DEVICE LOCATION</b>  ·  <i>${CardFormatter.esc(config.deviceName)}</i>\n\n<blockquote>Lat: <code>${best.latitude}</code>\nLng: <code>${best.longitude}</code>\nAccuracy: <code>${best.accuracy.toInt()}m</code></blockquote>\n\n🗺️ <a href=\"$mapUrl\">Open in Google Maps</a>"
+        return best
+    }
+
+    /**
+     * Resolves the device's current location:
+     *  1. Returns a cached fix immediately if it is recent (< 2 min).
+     *  2. Otherwise asks the OS for a fresh single fix (GPS/network first,
+     *     each with a short timeout), waiting up to ~15 s total.
+     *  3. Falls back to the best stale cache (any age) if a fresh fix fails.
+     * Returns null only when no location could be obtained at all.
+     */
+    private suspend fun resolveCurrentLocation(): Location? {
+        val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        val cached = bestCachedLocation(lm)
+        if (cached != null && System.currentTimeMillis() - cached.time < 2 * 60_000L) return cached
+
+        // Passive only reflects locations already delivered to other apps; it
+        // never produces a fix on its own, so don't wait on it.
+        val available = runCatching { lm.getProviders(true) }.getOrNull().orEmpty()
+            .filter { it != LocationManager.PASSIVE_PROVIDER }
+        val ordered = buildList {
+            if (available.contains(LocationManager.GPS_PROVIDER)) add(LocationManager.GPS_PROVIDER)
+            if (available.contains(LocationManager.NETWORK_PROVIDER)) add(LocationManager.NETWORK_PROVIDER)
+            for (p in available) {
+                if (p != LocationManager.GPS_PROVIDER && p != LocationManager.NETWORK_PROVIDER) add(p)
+            }
+        }
+
+        for (provider in ordered) {
+            val fix = runCatching {
+                withTimeoutOrNull(9_000L) { requestSingleFix(lm, provider) }
+            }.getOrNull()
+            if (fix != null) return fix
+        }
+        return cached // stale cache is better than nothing
+    }
+
+    /** One-shot current location request for a single provider. */
+    @SuppressLint("MissingPermission")
+    private suspend fun requestSingleFix(lm: LocationManager, provider: String): Location? {
+        return suspendCancellableCoroutine { cont ->
+            val done = AtomicBoolean(false)
+            val signal = CancellationSignal()
+            var listener: LocationListener? = null
+            var handlerThread: HandlerThread? = null
+
+            fun cleanup() {
+                listener?.let { l -> runCatching { lm.removeUpdates(l) } }
+                runCatching { signal.cancel() }
+                handlerThread?.let { t -> runCatching { t.quitSafely() } }
+            }
+
+            fun finish(loc: Location?) {
+                if (!done.compareAndSet(false, true)) return
+                cleanup()
+                if (cont.isActive) cont.resume(loc)
+            }
+
+            cont.invokeOnCancellation {
+                done.set(true)
+                cleanup()
+            }
+
+            try {
+                if (Build.VERSION.SDK_INT >= 30) {
+                    lm.getCurrentLocation(provider, signal, ContextCompat.getMainExecutor(context)) { loc ->
+                        finish(loc ?: runCatching { lm.getLastKnownLocation(provider) }.getOrNull())
+                    }
+                } else {
+                    val ht = HandlerThread("allioyth-loc-$provider").apply { start() }
+                    handlerThread = ht
+                    val h = Handler(ht.looper)
+                    val l = LocationListener { loc -> finish(loc) }
+                    listener = l
+                    @Suppress("DEPRECATION")
+                    lm.requestSingleUpdate(provider, l, h.looper)
+                }
+            } catch (e: Exception) {
+                finish(runCatching { lm.getLastKnownLocation(provider) }.getOrNull())
+            }
+        }
+    }
+
+    private fun sendLocationCard() {
+        scope.launch {
+            val fine = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+            val coarse = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+            if (!fine && !coarse) {
+                deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, "⚠️ Location permission not granted in Allioyth Dashboard."))
+                return@launch
+            }
+            val loc = resolveCurrentLocation()
+            if (loc == null) {
+                val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+                val locationOn = runCatching { lm.isLocationEnabled }.getOrDefault(false)
+                val bgGranted = Build.VERSION.SDK_INT < 29 ||
+                    ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED
+                val hint = when {
+                    !locationOn -> "Location services are turned off on the phone. Turn on Location and try again."
+                    !bgGranted -> "Grant \"Allow all the time\" location permission to Allioyth in Android Settings, then try again."
+                    else -> "No GPS fix available right now. Make sure Location is on and try again in a few seconds."
+                }
+                deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, "📍 $hint"))
+                return@launch
+            }
+            val ageMin = ((System.currentTimeMillis() - loc.time) / 60_000L).coerceAtLeast(0L)
+            val freshness = if (ageMin == 0L) "just now" else "cached ${ageMin}m ago"
+            val mapUrl = "https://maps.google.com/?q=${loc.latitude},${loc.longitude}"
+            val msg = "📍 <b>DEVICE LOCATION</b>  ·  <i>${CardFormatter.esc(config.deviceName)}</i>\n\n<blockquote>Lat: <code>${loc.latitude}</code>\nLng: <code>${loc.longitude}</code>\nAccuracy: <code>${loc.accuracy.toInt()}m</code>\nFix: <i>$freshness</i></blockquote>\n\n🗺️ <a href=\"$mapUrl\">Open in Google Maps</a>"
             deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, msg))
         }
     }
 
     fun startLoudRing() {
         stopLoudRing()
-        runCatching {
+        try {
             val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
             am.setStreamVolume(AudioManager.STREAM_ALARM, am.getStreamMaxVolume(AudioManager.STREAM_ALARM), 0)
             val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
@@ -1747,11 +1858,21 @@ class AllioythEngine(
                 delay(25_000L)
                 stopLoudRing()
             }
+        } catch (e: SecurityException) {
+            db.addLog("WARN", "Ringtone", "startLoudRing security denied: ${e.message}")
+        } catch (e: IllegalArgumentException) {
+            db.addLog("WARN", "Ringtone", "startLoudRing invalid argument: ${e.message}")
+        } catch (e: Exception) {
+            db.addLog("WARN", "Ringtone", "startLoudRing failed: ${e.message}")
         }
     }
 
     fun stopLoudRing() {
-        runCatching { alarmRingtone?.stop() }
+        try {
+            alarmRingtone?.stop()
+        } catch (e: Exception) {
+            db.addLog("WARN", "Ringtone", "stopLoudRing failed: ${e.message}")
+        }
         alarmRingtone = null
     }
 

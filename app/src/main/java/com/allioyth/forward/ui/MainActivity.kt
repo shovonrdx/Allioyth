@@ -71,6 +71,23 @@ class MainActivity : AppCompatActivity() {
         ActivityResultContracts.RequestMultiplePermissions()
     ) {
         refreshDashboard()
+        // Android 10+ needs "Allow all the time" to fetch a fresh GPS fix while
+        // the app is in the background (e.g. /location from Telegram).
+        if (Build.VERSION.SDK_INT >= 29 &&
+            hasPerm(Manifest.permission.ACCESS_FINE_LOCATION) &&
+            !hasPerm(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+        ) {
+            Toast.makeText(
+                this,
+                "For /location in background, set Location permission to \"Allow all the time\"",
+                Toast.LENGTH_LONG
+            ).show()
+            runCatching {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                    data = Uri.parse("package:$packageName")
+                })
+            }
+        }
     }
 
     private val exportBackupLauncher = registerForActivityResult(
@@ -142,6 +159,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        maybeShowOnboarding()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -1138,6 +1156,43 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "Unable to open manual download link", Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    private fun maybeShowOnboarding() {
+        val prefs = getSharedPreferences("allioyth_prefs", Context.MODE_PRIVATE)
+        if (prefs.getBoolean("first_launch", false) || config.isConfigured()) return
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Welcome to Allioyth (1/3)")
+            .setMessage("Allioyth forwards Android notifications to your Telegram bot.\n\nStep 1: Grant Notification Access from the app's permission checklist (Settings → Notification Access).")
+            .setPositiveButton("Next") { _, _ -> showOnboardingStep2(prefs) }
+            .setNegativeButton("Skip") { _, _ ->
+                prefs.edit().putBoolean("first_launch", true).apply()
+            }
+            .show()
+    }
+
+    private fun showOnboardingStep2(prefs: android.content.SharedPreferences) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Telegram Bridge (2/3)")
+            .setMessage("Step 2: Create a bot with @BotFather, then enter your Bot Token and Chat ID in the Settings tab.")
+            .setPositiveButton("Next") { _, _ -> showOnboardingStep3(prefs) }
+            .setNegativeButton("Skip") { _, _ ->
+                prefs.edit().putBoolean("first_launch", true).apply()
+            }
+            .show()
+    }
+
+    private fun showOnboardingStep3(prefs: android.content.SharedPreferences) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Private Push Bridge (3/3)")
+            .setMessage("Step 3: Optionally configure the private Push Bridge in Settings for silent/data-only push capture.\n\nYou can change all of this later in Settings.")
+            .setPositiveButton("Finish") { _, _ ->
+                prefs.edit().putBoolean("first_launch", true).apply()
+            }
+            .setNegativeButton("Skip") { _, _ ->
+                prefs.edit().putBoolean("first_launch", true).apply()
+            }
+            .show()
     }
 
     companion object {

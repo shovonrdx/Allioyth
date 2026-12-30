@@ -3,6 +3,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// Quick‑win: expose version strings via BuildConfig for easy access
 android {
     namespace = "com.allioyth.forward"
     compileSdk = 35
@@ -11,9 +12,12 @@ android {
         applicationId = "com.allioyth.forward"
         minSdk = 28
         targetSdk = 35
-        versionCode = 13
-        versionName = "2.0"
+        versionCode = 14
+        versionName = "2.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Quick‑win: expose version strings via BuildConfig for easy access
+        buildConfigField("String", "VERSION_NAME", "\"${versionName}\"")
+        buildConfigField("int", "VERSION_CODE", "${versionCode}")
     }
 
     val releaseKeystorePath = System.getenv("ALLIOYTH_KEYSTORE_PATH") ?: "allioyth-release.jks"
