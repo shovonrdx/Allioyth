@@ -162,6 +162,7 @@ class MainActivity : AppCompatActivity() {
         maybeShowOnboarding()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.tvHomeVersionBadge.text = "v${com.allioyth.forward.BuildConfig.VERSION_NAME}"
 
         setupBottomNav()
         setupHomeActions()

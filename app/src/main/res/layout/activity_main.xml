@@ -24,13 +24,14 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvHomeVersionBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:background="@drawable/bg_pill_badge"
             android:paddingHorizontal="9dp"
             android:paddingVertical="3dp"
-            android:text="v2.0.1"
+            android:text="v2.0.2"
             android:textColor="@color/accent_soft"
             android:textSize="11sp"
             android:textStyle="bold" />

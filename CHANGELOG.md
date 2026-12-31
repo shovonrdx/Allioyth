@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.0.2 — 2026-12-31
+
+### Home screen version badge fix
+- Fixed the version pill next to "Allioyth" on the home screen showing the stale hardcoded `v1.4`; it now shows `v2.0.2`.
+
 ## v2.0.1 — 2026-12-30
 
 ### Location fix
