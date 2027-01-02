@@ -305,6 +305,59 @@ class AllioythEngineTest {
     }
 
     @Test
+    fun groupMute_targetsSenderAndWholeGroupAcrossApps() {
+        val wa = CardFormatter.muteTargets("B2B Group (11 messages): Adventure Sundarban Tour and Travels", "WhatsApp")
+        assertEquals("Adventure Sundarban Tour and Travels", wa.senderKey)
+        assertEquals("B2B Group", wa.groupKey)
+
+        val waKb = CardFormatter.muteCardMarkup(wa.senderKey, wa.groupKey)
+        assertNotNull(waKb)
+        val row = waKb!!.getJSONArray("inline_keyboard").getJSONArray(0)
+        assertEquals(2, row.length())
+        assertEquals("🔇 Mute Sender", row.getJSONObject(0).getString("text"))
+        assertEquals("mutecard Adventure Sundarban Tour and Travels", row.getJSONObject(0).getString("callback_data"))
+        assertEquals("🔇 Mute Group", row.getJSONObject(1).getString("text"))
+        assertEquals("mutegroup B2B Group", row.getJSONObject(1).getString("callback_data"))
+
+        // Muting the whole group must drop messages from ANY sender even when the unread count changes
+        val muted = NotificationClassifier.classify(
+            pkg = "com.whatsapp",
+            appName = "WhatsApp",
+            title = "B2B Group (12 messages): Hira Travel Tours",
+            body = "18 lagbe vaiya",
+            muteRegex = Regex.escape(wa.groupKey!!)
+        )
+        assertFalse(muted.allowed)
+        assertEquals("drop_muted", muted.dropReason)
+
+        // Other apps carrying MessagingStyle group titles use the same generic parser
+        val ig = CardFormatter.muteTargets("Photography Club (3 messages): Rahim", "Instagram")
+        assertEquals("Rahim", ig.senderKey)
+        assertEquals("Photography Club", ig.groupKey)
+
+        // Direct chats keep the single Mute button
+        val dm = CardFormatter.muteTargets("Mom", "WhatsApp")
+        assertNull(dm.groupKey)
+        val dmRow = CardFormatter.muteCardMarkup(dm.senderKey, dm.groupKey)!!.getJSONArray("inline_keyboard").getJSONArray(0)
+        assertEquals(1, dmRow.length())
+        assertEquals("mutecard Mom", dmRow.getJSONObject(0).getString("callback_data"))
+
+        // Callback data stays within Telegram's 64-byte limit even for Bangla names
+        val bnKb = CardFormatter.muteCardMarkup("রহিম উদ্দিন আহমেদ আব্দুল করিম Chowdhury", "ফটোগ্রাফি ক্লাব বাংলাদেশ")
+        val bnRow = bnKb!!.getJSONArray("inline_keyboard").getJSONArray(0)
+        for (i in 0 until bnRow.length()) {
+            val cb = bnRow.getJSONObject(i).getString("callback_data")
+            assertTrue(cb.toByteArray(Charsets.UTF_8).size <= 64)
+        }
+
+        // Display strips the unread counter and shows Group › Sender
+        assertEquals(
+            "👥 <b>B2B Group</b>  ›  <i>Adventure Sundarban Tour and Travels</i>",
+            CardFormatter.formatNotifSenderHtml("B2B Group (11 messages): Adventure Sundarban Tour and Travels", "CHAT", null)
+        )
+    }
+
+    @Test
     fun cardFormatter_v13InlineMarkupsForMuteUnmuteAndCleanup() {
         val muteKb = CardFormatter.muteCardMarkup("Spam Group")
         assertNotNull(muteKb)

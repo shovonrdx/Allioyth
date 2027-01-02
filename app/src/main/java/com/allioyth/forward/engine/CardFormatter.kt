@@ -28,7 +28,8 @@ object CardFormatter {
         "([?&])(utm_[a-zA-Z0-9_]+|fbclid|gclid|igshid|mc_cid|mc_eid|si)=[^&\\s<>\"]*"
     )
     private val URL_REGEX = Regex("https?://[^\\s<>\"]+")
-    private val GROUP_TITLE_REGEX = Regex("^([^:]{2,40}): ([^:]{1,40})$")
+    private val GROUP_TITLE_REGEX = Regex("^([^:]{2,80}): ([^:]{1,80})$")
+    private val MSG_COUNT_ANYWHERE_REGEX = Regex("\\s*\\([0-9]+\\s+([Nn]ew\\s+)?[Mm]essages?\\)")
     private val BIDI_REGEX = Regex("[\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069\\uFEFF]")
     private val PHONE_LIKE_REGEX = Regex("^\\s*\\+?[0-9][0-9\\s().-]{5,22}$")
     private val PHONE_EXTRACT_REGEX = Regex("(?<![0-9])(\\+?[0-9][0-9\\s().-]{6,20}[0-9])(?![0-9])")
@@ -42,6 +43,54 @@ object CardFormatter {
 
     fun stripBidi(raw: String): String =
         raw.replace(BIDI_REGEX, "").replace('\u00A0', ' ').trim()
+
+    /** Removes WhatsApp-style "(11 messages)" counters so mute keys stay stable across notifications. */
+    fun cleanMuteLabel(raw: String): String =
+        stripBidi(raw)
+            .replace(MSG_COUNT_ANYWHERE_REGEX, "")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+
+    data class MuteTargets(val senderKey: String, val groupKey: String? = null)
+
+    /**
+     * Splits "Group: Sender" (built by the listener for MessagingStyle conversations across
+     * WhatsApp, Messenger, Instagram, etc.) into a per-sender key and an optional group key.
+     */
+    fun muteTargets(senderTitle: String, fallbackApp: String): MuteTargets {
+        val clean = cleanMuteLabel(senderTitle)
+        val colon = clean.indexOf(": ")
+        if (colon in 1 until clean.length - 2) {
+            val group = clean.substring(0, colon).trim()
+            val sender = clean.substring(colon + 2).trim()
+            if (group.isNotBlank() && sender.isNotBlank() && !group.equals(sender, true)) {
+                return MuteTargets(senderKey = sender, groupKey = group)
+            }
+        }
+        return MuteTargets(
+            senderKey = clean.ifBlank { cleanMuteLabel(fallbackApp) },
+            groupKey = null
+        )
+    }
+
+    /** UTF-8 byte-safe truncation (Telegram callback_data limit is 64 bytes). */
+    private fun truncateUtf8(raw: String, maxBytes: Int): String {
+        val s = raw.replace(Regex("[\\r\\n]+"), " ").trim()
+        if (s.toByteArray(Charsets.UTF_8).size <= maxBytes) return s
+        val sb = StringBuilder()
+        var used = 0
+        var i = 0
+        while (i < s.length) {
+            val cp = s.codePointAt(i)
+            val chunk = String(Character.toChars(cp))
+            val b = chunk.toByteArray(Charsets.UTF_8).size
+            if (used + b > maxBytes) break
+            sb.append(chunk)
+            used += b
+            i += Character.charCount(cp)
+        }
+        return sb.toString().trimEnd()
+    }
 
     fun isPhoneLike(raw: String): Boolean {
         val clean = stripBidi(raw)
@@ -201,7 +250,7 @@ object CardFormatter {
         if (resolved != null && (resolved.source != CallerSource.NONE || resolved.rawNumber.isNotBlank())) {
             return formatCallerHtml(resolved)
         }
-        val cleanTitle = stripBidi(title)
+        val cleanTitle = cleanMuteLabel(title)
         if (isPhoneLike(cleanTitle)) return "📞 <code>${esc(cleanTitle)}</code>"
         val grp = GROUP_TITLE_REGEX.find(cleanTitle)
         if (grp != null) {
@@ -235,17 +284,34 @@ object CardFormatter {
         return JSONObject().put("inline_keyboard", JSONArray().put(row))
     }
 
-    fun muteCardMarkup(senderKey: String): JSONObject? {
-        val clean = stripBidi(senderKey).replace(Regex("[\\r\\n]+"), " ").trim().take(42)
-        if (clean.isBlank()) return null
-        val row = JSONArray().put(
-            JSONObject().put("text", "🔇 Mute").put("callback_data", "mutecard $clean")
-        )
+    fun muteCardMarkup(senderKey: String, groupKey: String? = null): JSONObject? {
+        val cleanSender = cleanMuteLabel(senderKey)
+        val cleanGroup = groupKey?.let { cleanMuteLabel(it) }.orEmpty()
+        if (cleanSender.isBlank() && cleanGroup.isBlank()) return null
+        val row = JSONArray()
+        if (cleanSender.isNotBlank() && cleanGroup.isNotBlank()) {
+            row.put(
+                JSONObject()
+                    .put("text", "🔇 Mute Sender")
+                    .put("callback_data", "mutecard " + truncateUtf8(cleanSender, 55))
+            )
+            row.put(
+                JSONObject()
+                    .put("text", "🔇 Mute Group")
+                    .put("callback_data", "mutegroup " + truncateUtf8(cleanGroup, 54))
+            )
+        } else {
+            val target = truncateUtf8(cleanSender.ifBlank { cleanGroup }, 55)
+            if (target.isBlank()) return null
+            row.put(
+                JSONObject().put("text", "🔇 Mute").put("callback_data", "mutecard $target")
+            )
+        }
         return JSONObject().put("inline_keyboard", JSONArray().put(row))
     }
 
     fun unmuteCardMarkup(senderKey: String): JSONObject? {
-        val clean = stripBidi(senderKey).replace(Regex("[\\r\\n]+"), " ").trim().take(42)
+        val clean = truncateUtf8(cleanMuteLabel(senderKey), 57)
         if (clean.isBlank()) return null
         val row = JSONArray().put(
             JSONObject().put("text", "🔔 Unmute").put("callback_data", "unmute $clean")

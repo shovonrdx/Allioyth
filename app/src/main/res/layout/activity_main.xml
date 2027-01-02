@@ -31,7 +31,7 @@
             android:background="@drawable/bg_pill_badge"
             android:paddingHorizontal="9dp"
             android:paddingVertical="3dp"
-            android:text="v2.0.2"
+            android:text="v2.0.3"
             android:textColor="@color/accent_soft"
             android:textSize="11sp"
             android:textStyle="bold" />

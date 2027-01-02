@@ -457,9 +457,8 @@ class AllioythEngine(
                 return@launch
             }
 
-            // #8 1-Tap Mute Button on non-OTP, non-VIP cards
-            val muteTargetKey = effectiveSenderTitle.substringBefore(":").trim().ifBlank { appName }
-            val muteKb = if (config.showMuteButton && !cls.isVip) CardFormatter.muteCardMarkup(muteTargetKey) else null
+            // #8 1-Tap Mute Buttons (Sender + whole Group for chat conversations) on non-OTP, non-VIP cards
+            val muteKb = muteMarkupFor(effectiveSenderTitle, appName, cls.isVip)
 
             // Layout A + 90s Live Burst Grouping
             val tkey = md5("$appName|$effectiveSenderTitle")
@@ -503,6 +502,13 @@ class AllioythEngine(
                 db.addLog("OK", appName, "$effectiveSenderTitle: ${clippedBody.take(50)}")
             }
         }
+    }
+
+    /** Builds sender-only or sender+group mute buttons for chat notifications of any app. */
+    private fun muteMarkupFor(senderLabel: String, appName: String, isVip: Boolean): JSONObject? {
+        if (!config.showMuteButton || isVip) return null
+        val targets = CardFormatter.muteTargets(senderLabel, appName)
+        return CardFormatter.muteCardMarkup(targets.senderKey, targets.groupKey)
     }
 
     private fun tryAcquireMediaSlot(slotKey: String): Boolean {
@@ -616,7 +622,7 @@ class AllioythEngine(
         val senderHtml = CardFormatter.formatNotifSenderHtml(senderLabel, "SOCIAL", resolved)
         val extraText = rawBody.replace(Regex("^(📷|📸|🖼️?)\\s*(Photo|ছবি|ফটো)?\\s*", RegexOption.IGNORE_CASE), "").trim()
             .takeIf { !it.equals("Photo", true) && !it.equals("Image", true) && it != "ছবি" }.orEmpty()
-        val muteKb = if (config.showMuteButton && !isVip) CardFormatter.muteCardMarkup(senderLabel.substringBefore(":").trim()) else null
+        val muteKb = muteMarkupFor(senderLabel, appName, isVip)
 
         val acquired = acquireWhatsAppMedia("photo", mediaHint) {
             ContactsHelper.findLatestWhatsAppPhoto(300L) { db.isVoiceSeen(it) }
@@ -677,7 +683,7 @@ class AllioythEngine(
     ) {
         val telemetry = getTelemetry()
         val senderHtml = CardFormatter.formatNotifSenderHtml(senderLabel, "SOCIAL", resolved)
-        val muteKb = if (config.showMuteButton && !isVip) CardFormatter.muteCardMarkup(senderLabel.substringBefore(":").trim()) else null
+        val muteKb = muteMarkupFor(senderLabel, appName, isVip)
 
         val acquired = acquireWhatsAppMedia("doc", mediaHint) {
             ContactsHelper.findLatestWhatsAppDocument(300L) { db.isVoiceSeen(it) }
@@ -737,6 +743,7 @@ class AllioythEngine(
         val telemetry = getTelemetry()
         val senderHtml = CardFormatter.formatNotifSenderHtml(senderLabel, "SOCIAL", resolved)
         val durBadge = if (cls.voiceDuration.isNotBlank()) "  <code>${CardFormatter.esc(cls.voiceDuration)}</code>" else ""
+        val muteKb = muteMarkupFor(senderLabel, appName, false)
         val acquired = acquireWhatsAppMedia("audio", mediaHint) {
             ContactsHelper.findLatestWhatsAppOpus(300L) { db.isVoiceSeen(it) }
         }
@@ -771,7 +778,7 @@ class AllioythEngine(
                         append("\n\n${CardFormatter.minimalFooter(telemetry)}")
                     }
                 }
-                val vRes = api.sendVoice(config.botToken, config.chatId, audioFile, caption)
+                val vRes = api.sendVoice(config.botToken, config.chatId, audioFile, caption, muteKb)
                 if (vRes.code == 200) {
                     val vMid = TelegramApi.extractMessageId(vRes.body)
                     if (replyAction != null && vMid > 0L) {
@@ -782,7 +789,7 @@ class AllioythEngine(
                     // If transcript was too long for caption, send full card right below
                     if (transcript.length > 580) {
                         val card = CardFormatter.formatVoiceCard(appName, senderHtml, cls.voiceDuration, transcript, engineName, telemetry)
-                        deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, card, silent = true))
+                        deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, card, silent = true, replyMarkup = muteKb))
                     }
                     return
                 } else {
@@ -802,7 +809,7 @@ class AllioythEngine(
                 "🎤 <b>VOICE NOTE</b>  ·  <i>${CardFormatter.esc(appName)}</i>$durBadge\n$senderHtml\n\n<blockquote><i>${CardFormatter.esc(hint)}</i></blockquote>\n\n${CardFormatter.minimalFooter(telemetry)}"
             }
 
-            val (code, mid) = deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, msg, silent = false))
+            val (code, mid) = deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, msg, silent = false, replyMarkup = muteKb))
             if (code == 200) {
                 if (replyAction != null && mid > 0L) {
                     ReplyRegistry.register(mid, ReplyTarget(pkg, appName, senderLabel, replyAction))
@@ -1447,12 +1454,12 @@ class AllioythEngine(
                     deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, "🌙 Smart Quiet Hours: <b>$state</b>"))
                 }
                 "mutecard" -> {
-                    val target = arg.trim()
+                    val target = CardFormatter.cleanMuteLabel(arg)
                     if (target.isNotBlank()) {
                         val parts = config.muteRegex.split("|").map { it.trim() }.filter { it.isNotBlank() }.toMutableSet()
                         parts.add(Regex.escape(target))
                         config.muteRegex = parts.joinToString("|")
-                        db.addLog("OK", "Mute", "1-tap muted: $target")
+                        db.addLog("OK", "Mute", "1-tap muted sender: $target")
                         if (sourceMessageId > 0L) {
                             val unmuteKb = CardFormatter.unmuteCardMarkup(target)
                             if (unmuteKb != null) {
@@ -1463,7 +1470,27 @@ class AllioythEngine(
                                 api.postTelegram(config.botToken, "editMessageReplyMarkup", editKbPayload.toString())
                             }
                         }
-                        deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, "🔇 Muted: <code>${CardFormatter.esc(target)}</code>  <i>(tap Unmute or send /unmute)</i>", silent = true))
+                        deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, "🔇 Muted sender: <code>${CardFormatter.esc(target)}</code>  <i>(tap Unmute or send /unmute)</i>", silent = true))
+                    }
+                }
+                "mutegroup" -> {
+                    val target = CardFormatter.cleanMuteLabel(arg)
+                    if (target.isNotBlank()) {
+                        val parts = config.muteRegex.split("|").map { it.trim() }.filter { it.isNotBlank() }.toMutableSet()
+                        parts.add(Regex.escape(target))
+                        config.muteRegex = parts.joinToString("|")
+                        db.addLog("OK", "Mute", "1-tap muted group: $target")
+                        if (sourceMessageId > 0L) {
+                            val unmuteKb = CardFormatter.unmuteCardMarkup(target)
+                            if (unmuteKb != null) {
+                                val editKbPayload = JSONObject()
+                                    .put("chat_id", config.chatId)
+                                    .put("message_id", sourceMessageId)
+                                    .put("reply_markup", unmuteKb)
+                                api.postTelegram(config.botToken, "editMessageReplyMarkup", editKbPayload.toString())
+                            }
+                        }
+                        deliverOrQueue(CardFormatter.buildSendPayload(config.chatId, "🔇 Muted group: <code>${CardFormatter.esc(target)}</code>  <i>(tap Unmute or send /unmute)</i>", silent = true))
                     }
                 }
                 "mute" -> {

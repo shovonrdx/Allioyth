@@ -70,7 +70,13 @@ class TelegramApi {
         }
     }
 
-    fun sendVoice(botToken: String, chatId: String, audioFile: File, captionHtml: String): HttpResult {
+    fun sendVoice(
+        botToken: String,
+        chatId: String,
+        audioFile: File,
+        captionHtml: String,
+        replyMarkup: JSONObject? = null
+    ): HttpResult {
         if (botToken.isBlank() || !audioFile.exists() || audioFile.length() < 64L) return HttpResult(0, "Missing file/token")
         val low = audioFile.name.lowercase()
         val isVoiceOgg = low.endsWith(".opus") || low.endsWith(".ogg")
@@ -91,6 +97,9 @@ class TelegramApi {
                 if (captionHtml.isNotBlank()) {
                     addFormDataPart("caption", captionHtml)
                     addFormDataPart("parse_mode", "HTML")
+                }
+                if (replyMarkup != null) {
+                    addFormDataPart("reply_markup", replyMarkup.toString())
                 }
             }
             .addFormDataPart(fieldName, fname, audioFile.asRequestBody(mime.toMediaType()))

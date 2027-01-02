@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.0.3 — 2027-01-02
+
+### Group & Sender mute buttons
+- Group chat cards now show **two buttons**: `🔇 Mute Sender` (mutes only that person) and `🔇 Mute Group` (mutes the entire group across all senders).
+- Mute keys ignore WhatsApp-style unread counters like `(11 messages)`, so muting a group actually stays muted as the count changes.
+- Works for any app that supplies conversation title + sender (WhatsApp, Messenger, Instagram, Telegram-style chats, etc.), including photo, document and voice note cards.
+- New `/mutegroup <group name>` command; `/unmute <name>` works for both senders and groups.
+- UTF-8 safe callback payloads for Bangla / Unicode names (Telegram 64-byte limit).
+- Home version badge is dynamic (shows the real BuildConfig version).
+
 ## v2.0.2 — 2026-12-31
 
 ### Home screen version badge fix
